@@ -16,16 +16,16 @@ Cara pakai:
 
 ## Fase 0: Keputusan Sebelum Coding
 
-Fase ini wajib selesai dulu karena menentukan struktur kode.
+Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `docs/keputusan-fase-0.md`.
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 0.1 | Sepakati **matriks hak akses** final. Gunakan Bagian 1 di file revisi SKPL sebagai usulan. | | [ ] |
-| 0.2 | Pilih **kanal notifikasi**: dalam aplikasi + Email, atau dalam aplikasi + WhatsApp. Pilih juga nama penyedianya. | | [ ] |
-| 0.3 | Pilih **format ekspor laporan**: CSV saja, atau CSV + PDF. | | [ ] |
-| 0.4 | Sepakati **aturan bisnis**: batas warna FEFO (default 90 hari), kapan stok berkurang saat retur, dan siapa yang menyetujui retur. | | [ ] |
-| 0.5 | Gambar ulang **ERD** sesuai Bagian 2 file revisi SKPL. ERD ini menjadi acuan migration. | | [ ] |
-| 0.6 | Sepakati **konvensi kode**: bahasa nama tabel/kolom (Indonesia atau Inggris), alur Git (branch per fitur, lalu pull request ke `main`), dan format kode dengan `vendor/bin/pint`. | | [ ] |
+| 0.1 | Sepakati **matriks hak akses** final. Gunakan Bagian 1 di file revisi SKPL sebagai usulan. | | [x] |
+| 0.2 | Pilih **kanal notifikasi**: dalam aplikasi + Email, atau dalam aplikasi + WhatsApp. Pilih juga nama penyedianya. | | [x] |
+| 0.3 | Pilih **format ekspor laporan**: CSV saja, atau CSV + PDF. | | [x] |
+| 0.4 | Sepakati **aturan bisnis**: batas warna FEFO (default 90 hari), kapan stok berkurang saat retur, dan siapa yang menyetujui retur. | | [x] |
+| 0.5 | Gambar ulang **ERD** sesuai Bagian 2 file revisi SKPL. ERD ini menjadi acuan migration. | | [x] |
+| 0.6 | Sepakati **konvensi kode**: bahasa nama tabel/kolom (Indonesia atau Inggris), alur Git (branch per fitur, lalu pull request ke `main`), dan format kode dengan `vendor/bin/pint`. | | [x] |
 
 ---
 
@@ -131,9 +131,9 @@ Fase ini wajib selesai dulu karena menentukan struktur kode.
 | 7.1 | Tab **Stock Opname**: pilih area, tampilkan batch, input stok fisik, dan hitung selisih otomatis. Alasan wajib diisi bila selisih tidak nol. | | [ ] |
 | 7.2 | Simpan sebagai **draf**, lalu pop-up **Simpan Adjustment** untuk finalisasi. Stok batch baru diperbarui saat final. | | [ ] |
 | 7.3 | Tab **Retur ke Supplier**: pilih batch (supplier terisi otomatis), isi jumlah dan alasan (Rusak/Kedaluwarsa). | | [ ] |
-| 7.4 | Alur status retur: Diproses, lalu Diterima atau Ditolak. Stok dikurangi saat diajukan dan dikembalikan bila ditolak (sesuai keputusan 0.4). | | [ ] |
+| 7.4 | Alur status retur: Diproses, lalu Diterima atau Ditolak oleh Owner. Stok batch dikurangi saat retur disetujui Owner; bila ditolak stok tidak berubah (keputusan 0.4). | | [ ] |
 | 7.5 | Riwayat opname dan retur. | | [ ] |
-| 7.6 | Test: finalisasi opname mengubah stok, retur mengurangi stok, dan retur yang ditolak mengembalikan stok. | | [ ] |
+| 7.6 | Test: finalisasi opname mengubah stok, retur yang disetujui mengurangi stok, dan retur yang diajukan/ditolak tidak mengubah stok. | | [ ] |
 
 ---
 
@@ -146,7 +146,7 @@ Fase ini wajib selesai dulu karena menentukan struktur kode.
 | 8.1 | **Dashboard per peran** (Owner, Apoteker, Staff), berisi kartu ringkasan: total obat, stok menipis, segera kedaluwarsa, sudah kedaluwarsa, dan penjualan hari ini. | | [ ] |
 | 8.2 | Grafik penjualan (harian/bulanan), memakai library chart ringan, misalnya Chart.js. | | [ ] |
 | 8.3 | Halaman **Laporan Penjualan** (khusus Owner): filter rentang tanggal/bulan, total penjualan, laba (dari harga_pokok), obat terlaris, dan daftar dead stock. | | [ ] |
-| 8.4 | Pop-up **Ekspor Laporan**: CSV (`response()->streamDownload`), plus PDF jika disepakati di 0.3. | | [ ] |
+| 8.4 | Pop-up **Ekspor Laporan**: XLSX (`maatwebsite/excel`) dan PDF (`barryvdh/laravel-dompdf`), sesuai keputusan 0.3. | | [ ] |
 | 8.5 | Test: Apoteker dan Staff ditolak saat membuka laporan, dan angka laporan sesuai data transaksi. | | [ ] |
 
 ---
@@ -160,7 +160,7 @@ Fase ini wajib selesai dulu karena menentukan struktur kode.
 | 9.1 | Halaman **Pengaturan** (Owner, Apoteker): ambang hari, kanal, tujuan, jam pengiriman, dan aktif/nonaktif. | | [ ] |
 | 9.2 | Command `healti:cek-kedaluwarsa`: cari batch yang sisa harinya ≤ ambang dan stok > 0, lalu buat notifikasi tanpa duplikat per batch per hari. | | [ ] |
 | 9.3 | Daftarkan command di **Scheduler** (`routes/console.php`) sesuai jam di pengaturan. | | [ ] |
-| 9.4 | **Job antrean** untuk mengirim ke Email (Laravel Mail) atau WhatsApp (HTTP Client), maksimal 3 percobaan. Simpan status kirim dan pesan galat. | | [ ] |
+| 9.4 | **Job antrean** untuk mengirim ke Email (Laravel Mail via Resend); WhatsApp ditunda, maksimal 3 percobaan. Simpan status kirim dan pesan galat. | | [ ] |
 | 9.5 | Halaman **Notifikasi** dalam aplikasi: daftar, tandai sudah dibaca, dan badge jumlah belum dibaca di topbar. | | [ ] |
 | 9.6 | Pop-up notifikasi di dashboard saat login, mengikuti `NotificationPopup` di prototipe. | | [ ] |
 | 9.7 | Test: command membuat notifikasi yang benar tanpa duplikat. Gunakan `Http::fake()` atau `Mail::fake()` untuk pengiriman. | | [ ] |
