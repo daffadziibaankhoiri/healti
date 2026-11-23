@@ -33,12 +33,12 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 1.1 | Inisialisasi Git dan repository GitHub. Pastikan `.env` tidak ikut ter-commit. | | [ ] |
-| 1.2 | Pastikan `docker compose up` berjalan dan `php artisan migrate` berhasil ke MariaDB. | | [ ] |
-| 1.3 | Tambahkan layanan **scheduler** (`php artisan schedule:work`) dan **queue** (`php artisan queue:work`) ke `compose.yaml`. | | [ ] |
-| 1.4 | Atur `.env.example`: `APP_NAME=HealTI`, `APP_LOCALE=id`, `APP_TIMEZONE=Asia/Makassar` (sesuaikan zona apotek), serta konfigurasi DB, mail, dan token gateway. | | [ ] |
-| 1.5 | Buat layout Blade dasar: sidebar dan topbar mengikuti prototipe `medika`, komponen tombol/modal/alert, dan dark mode. Salin token warna dari prototipe ke Tailwind. | | [ ] |
-| 1.6 | Siapkan contoh test (Feature test) dan pastikan `composer test` berjalan. | | [ ] |
+| 1.1 | Inisialisasi Git dan repository GitHub. Pastikan `.env` tidak ikut ter-commit. | | [x] |
+| 1.2 | Pastikan `docker compose up` berjalan dan `php artisan migrate` berhasil ke MariaDB. | | [x] |
+| 1.3 | Tambahkan layanan **scheduler** (`php artisan schedule:work`) dan **queue** (`php artisan queue:work`) ke `compose.yaml`. | | [x] |
+| 1.4 | Atur `.env.example`: `APP_NAME=HealTI`, `APP_LOCALE=id`, `APP_TIMEZONE=Asia/Makassar` (sesuaikan zona apotek), serta konfigurasi DB, mail, dan token gateway. | | [x] |
+| 1.5 | Buat layout Blade dasar: sidebar dan topbar mengikuti prototipe `medika`, komponen tombol/modal/alert, dan dark mode. Salin token warna dari prototipe ke Tailwind. | | [x] |
+| 1.6 | Siapkan contoh test (Feature test) dan pastikan `composer test` berjalan. | | [x] |
 
 ---
 
