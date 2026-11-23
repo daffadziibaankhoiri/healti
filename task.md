@@ -48,17 +48,17 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 2.1 | Ubah migration `users`: tambah kolom `role` (owner/apoteker/staff), `status` (menunggu/aktif/nonaktif), `no_wa`, dan `approved_by`. | | [ ] |
-| 2.2 | Buat migration dan model `kategori` dan `obat`. Obat punya SKU unik, stok minimum, harga jual, harga pokok, dan soft delete. | | [ ] |
-| 2.3 | Buat migration dan model `supplier`. | | [ ] |
-| 2.4 | Buat migration dan model `pembelian` dan `detail_pembelian`. | | [ ] |
-| 2.5 | Buat migration dan model `batch`: id_obat, id_supplier, id_pembelian, no_batch, tgl_masuk, tgl_kedaluwarsa, harga_beli, stok_awal, stok. Pasang unique (id_obat, no_batch) dan indeks pada `tgl_kedaluwarsa`. | | [ ] |
-| 2.6 | Buat migration dan model `transaksi` (no_transaksi, bayar, kembalian) dan `detail_transaksi` (id_batch, jumlah, harga, harga_pokok). | | [ ] |
-| 2.7 | Buat migration dan model `stock_opname` (header: area, status) dan `detail_stock_opname`. | | [ ] |
-| 2.8 | Buat migration dan model `retur`. | | [ ] |
-| 2.9 | Buat migration dan model `pengaturan_notifikasi` dan `notifikasi`. | | [ ] |
-| 2.10 | Definisikan relasi Eloquent di semua model, plus accessor `status_fefo` pada Batch (Aman/Segera/Kedaluwarsa, dihitung dari tanggal). | | [ ] |
-| 2.11 | Buat seeder: akun Owner pertama, contoh kategori, obat, supplier, dan batch (salin dari `medika/lib/data.ts`). Buat juga factory untuk testing. | | [ ] |
+| 2.1 | Ubah migration `users`: tambah kolom `role` (owner/apoteker/staff), `status` (menunggu/aktif/nonaktif), `no_wa`, dan `approved_by`. | | [x] |
+| 2.2 | Buat migration dan model `kategori` dan `obat`. Obat punya SKU unik, stok minimum, harga jual, harga pokok, dan soft delete. | | [x] |
+| 2.3 | Buat migration dan model `supplier`. | | [x] |
+| 2.4 | Buat migration dan model `pembelian` dan `detail_pembelian`. | | [x] |
+| 2.5 | Buat migration dan model `batch`: id_obat, id_supplier, id_pembelian, no_batch, tgl_masuk, tgl_kedaluwarsa, harga_beli, stok_awal, stok. Pasang unique (id_obat, no_batch) dan indeks pada `tgl_kedaluwarsa`. | | [x] |
+| 2.6 | Buat migration dan model `transaksi` (no_transaksi, bayar, kembalian) dan `detail_transaksi` (id_batch, jumlah, harga, harga_pokok). | | [x] |
+| 2.7 | Buat migration dan model `stock_opname` (header: area, status) dan `detail_stock_opname`. | | [x] |
+| 2.8 | Buat migration dan model `retur`. | | [x] |
+| 2.9 | Buat migration dan model `pengaturan_notifikasi` dan `notifikasi`. | | [x] |
+| 2.10 | Definisikan relasi Eloquent di semua model, plus accessor `status_fefo` pada Batch (Aman/Segera/Kedaluwarsa, dihitung dari tanggal). | | [x] |
+| 2.11 | Buat seeder: akun Owner pertama, contoh kategori, obat, supplier, dan batch (salin dari `medika/lib/data.ts`). Buat juga factory untuk testing. | | [x] |
 
 ---
 
