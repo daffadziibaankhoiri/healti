@@ -1,9 +1,39 @@
 @import 'tailwindcss';
+@import './medika.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Mode gelap lewat kelas .dark di <html>, sama seperti prototipe. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Token warna prototipe dipakai sebagai utilitas Tailwind, mis. bg-surface, text-fg-muted, border-border-card. */
+@theme inline {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-surface-3: var(--surface-3);
+    --color-fg-strong: var(--fg-strong);
+    --color-fg-heading: var(--fg-heading);
+    --color-fg-body: var(--fg-body);
+    --color-fg-muted: var(--fg-muted);
+    --color-border-subtle: var(--border-subtle);
+    --color-border-card: var(--border-card);
+    --color-border-control: var(--border-control);
+    --color-primary: var(--primary);
+    --color-primary-bg: var(--primary-bg);
+    --color-on-primary: var(--on-primary);
+    --color-success: var(--success);
+    --color-success-bg: var(--success-bg);
+    --color-warning: var(--warning);
+    --color-warning-bg: var(--warning-bg);
+    --color-danger: var(--danger);
+    --color-danger-bg: var(--danger-bg);
+    --color-accent: var(--accent);
+    --color-accent-bg: var(--accent-bg);
 }
+
+/* Prototipe memakai div backdrop; di Blade modal memakai <dialog> bawaan. */
+dialog.modal { margin: auto; color: inherit; }
+dialog.modal::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
