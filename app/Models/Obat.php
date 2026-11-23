@@ -5,7 +5,9 @@ namespace App\Models;
 use Database\Factories\ObatFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,6 +35,23 @@ class Obat extends Model
             'harga_jual' => 'decimal:2',
             'harga_pokok' => 'decimal:2',
         ];
+    }
+
+    /**
+     * Kolom `harga_pokok` tidak ikut di-SELECT untuk pengguna tanpa hak `lihat-hpp`,
+     * jadi HPP tidak sampai ke view non-Owner sama sekali.
+     *
+     * @param  Builder<Obat>  $query
+     */
+    #[Scope]
+    protected function untukPengguna(Builder $query, User $user): void
+    {
+        if ($user->cannot('lihat-hpp')) {
+            $query->select(array_map(
+                fn (string $kolom): string => "obat.{$kolom}",
+                array_diff([$this->getKeyName(), ...$this->getFillable(), 'created_at', 'updated_at', 'deleted_at'], ['harga_pokok']),
+            ));
+        }
     }
 
     /**

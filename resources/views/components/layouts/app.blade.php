@@ -1,18 +1,17 @@
 @props(['title' => 'Dashboard'])
 
 @php
-    // shortcut: menu belum difilter per peran; filter dengan Gate di Fase 3.5.
     $menu = [
-        ['url' => '/dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard'],
-        ['url' => '/obat', 'label' => 'Manajemen Obat', 'icon' => 'package-check'],
-        ['url' => '/kategori', 'label' => 'Kategori Obat', 'icon' => 'boxes'],
-        ['url' => '/kasir', 'label' => 'Kasir / Transaksi', 'icon' => 'shopping-cart'],
-        ['url' => '/supplier', 'label' => 'Manajemen Supplier', 'icon' => 'truck'],
-        ['url' => '/stock-opname', 'label' => 'Stock Opname', 'icon' => 'clipboard-list'],
-        ['url' => '/laporan', 'label' => 'Laporan Penjualan', 'icon' => 'file-text'],
-        ['url' => '/pengaturan', 'label' => 'Pengaturan', 'icon' => 'settings'],
-        ['url' => '/akun', 'label' => 'Kelola Akun', 'icon' => 'users'],
-        ['url' => '/notifikasi', 'label' => 'Notifikasi', 'icon' => 'bell'],
+        ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard'],
+        ['route' => 'obat.index', 'label' => 'Manajemen Obat', 'icon' => 'package-check'],
+        ['route' => 'kategori.index', 'label' => 'Kategori Obat', 'icon' => 'boxes'],
+        ['route' => 'kasir.index', 'label' => 'Kasir / Transaksi', 'icon' => 'shopping-cart'],
+        ['route' => 'supplier.index', 'label' => 'Manajemen Supplier', 'icon' => 'truck'],
+        ['route' => 'stock-opname.index', 'label' => 'Stock Opname', 'icon' => 'clipboard-list'],
+        ['route' => 'laporan.index', 'label' => 'Laporan Penjualan', 'icon' => 'file-text'],
+        ['route' => 'pengaturan.index', 'label' => 'Pengaturan', 'icon' => 'settings'],
+        ['route' => 'akun.index', 'label' => 'Kelola Akun', 'icon' => 'users'],
+        ['route' => 'notifikasi.index', 'label' => 'Notifikasi', 'icon' => 'bell'],
     ];
     $user = auth()->user();
     $initials = $user ? collect(explode(' ', $user->nama))->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->join('') : '?';
@@ -22,15 +21,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <title>{{ $title }} | {{ config('app.name') }}</title>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    {{-- Tema diterapkan sebelum first paint supaya tidak berkedip. --}}
-    <script>(function(){try{var s=localStorage.getItem('healti-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.head')
 </head>
 <body>
 <div class="app-shell">
@@ -45,10 +36,13 @@
         <div class="side-label">MENU UTAMA</div>
         <nav class="nav-list" aria-label="Navigasi utama">
             @foreach ($menu as $item)
-                @php $active = request()->is(ltrim($item['url'], '/')); @endphp
-                <a href="{{ url($item['url']) }}" @class(['nav-item', 'active' => $active]) @if ($active) aria-current="page" @endif>
-                    <x-icon :name="$item['icon']" /><span>{{ $item['label'] }}</span>
-                </a>
+                {{-- Nama hak sama dengan awalan nama route (lihat routes/web.php). --}}
+                @can(Str::before($item['route'], '.'))
+                    @php $active = request()->routeIs($item['route']); @endphp
+                    <a href="{{ route($item['route']) }}" @class(['nav-item', 'active' => $active]) @if ($active) aria-current="page" @endif>
+                        <x-icon :name="$item['icon']" /><span>{{ $item['label'] }}</span>
+                    </a>
+                @endcan
             @endforeach
         </nav>
 
@@ -88,10 +82,7 @@
             </div>
 
             <div class="topbar-actions">
-                <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="Ganti mode terang/gelap">
-                    <x-icon name="sun" class="dark:hidden" />
-                    <x-icon name="moon" class="hidden dark:block" />
-                </button>
+                <x-theme-toggle />
 
                 <div class="notification-menu">
                     <button type="button" class="icon-button notification-button" data-toggle="notification-popover" aria-expanded="false" aria-label="Notifikasi, {{ $unread }} belum dibaca">
