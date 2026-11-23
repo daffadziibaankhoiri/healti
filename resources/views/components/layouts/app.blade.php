@@ -15,7 +15,7 @@
         ['url' => '/notifikasi', 'label' => 'Notifikasi', 'icon' => 'bell'],
     ];
     $user = auth()->user();
-    $initials = $user ? collect(explode(' ', $user->name))->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->join('') : '?';
+    $initials = $user ? collect(explode(' ', $user->nama))->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->join('') : '?';
     $unread = 0; // Fase 9: jumlah notifikasi belum dibaca
 @endphp
 
@@ -57,16 +57,16 @@
             <button type="button" class="user-card" data-toggle="profile-popover" aria-expanded="false" aria-haspopup="menu" aria-label="Buka menu profil pengguna">
                 <div class="avatar">{{ $initials }}</div>
                 <div>
-                    <strong>{{ $user?->name ?? 'Tamu' }}</strong>
-                    <span>{{ $user?->role ?? '-' }}</span>
+                    <strong>{{ $user?->nama ?? 'Tamu' }}</strong>
+                    <span>{{ $user?->peran?->label() ?? '-' }}</span>
                 </div>
                 <x-icon name="chevron-down" />
             </button>
             <div class="profile-popover" id="profile-popover" role="menu" aria-label="Menu profil pengguna" hidden>
                 <div class="profile-popover-head">
-                    <strong>{{ $user?->name ?? 'Tamu' }}</strong>
+                    <strong>{{ $user?->nama ?? 'Tamu' }}</strong>
                     <span>{{ $user?->email }}</span>
-                    <span class="profile-role"><x-icon name="shield-check" />{{ $user?->role ?? '-' }}</span>
+                    <span class="profile-role"><x-icon name="shield-check" />{{ $user?->peran?->label() ?? '-' }}</span>
                 </div>
                 @if (Route::has('logout'))
                     <form method="POST" action="{{ route('logout') }}">
@@ -108,7 +108,7 @@
                     </div>
                 </div>
 
-                <div class="top-avatar" title="{{ $user?->name }}">{{ $initials }}</div>
+                <div class="top-avatar" title="{{ $user?->nama }}">{{ $initials }}</div>
             </div>
         </header>
 
