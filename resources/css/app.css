@@ -37,3 +37,6 @@
 /* Prototipe memakai div backdrop; di Blade modal memakai <dialog> bawaan. */
 dialog.modal { margin: auto; color: inherit; }
 dialog.modal::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
+
+/* Pilihan radio aktif tanpa JS (prototipe memakai kelas .active dari React). */
+.pilihan:has(input:checked) { border-color: var(--primary); background: var(--primary-bg); }
