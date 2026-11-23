@@ -39,7 +39,8 @@ return [
 
     'guards' => [
         'web' => [
-            'driver' => 'session',
+            // Token JWT dibaca dari cookie HttpOnly `token` (lihat AuthController).
+            'driver' => 'jwt',
             'provider' => 'users',
         ],
     ],

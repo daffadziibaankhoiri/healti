@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
 /**
  * Akun pengguna (tabel `pengguna`). Peran dan status tidak boleh diisi dari form publik.
@@ -20,8 +21,21 @@ use Illuminate\Notifications\Notifiable;
 #[Table('pengguna', key: 'id_pengguna')]
 #[Fillable(['nama', 'email', 'password', 'no_wa'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements JWTSubject
 {
+    public function getJWTIdentifier(): mixed
+    {
+        return $this->getKey();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getJWTCustomClaims(): array
+    {
+        return [];
+    }
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 

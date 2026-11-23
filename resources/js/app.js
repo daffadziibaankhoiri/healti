@@ -31,6 +31,18 @@ document.addEventListener('click', (event) => {
         return;
     }
 
+    const passwordToggle = el.closest('[data-password-toggle]');
+    if (passwordToggle) {
+        const input = passwordToggle.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        passwordToggle.setAttribute('aria-pressed', String(show));
+        const [eye, eyeOff] = passwordToggle.querySelectorAll('svg');
+        eye.toggleAttribute('hidden', show);
+        eyeOff.toggleAttribute('hidden', !show);
+        return;
+    }
+
     if (el.closest('[data-sidebar-open]')) return setSidebar(true);
     if (el.closest('[data-sidebar-close]')) return setSidebar(false);
 
@@ -63,3 +75,6 @@ document.addEventListener('keydown', (event) => {
     closePopovers();
     setSidebar(false);
 });
+
+// Modal yang harus terbuka lagi setelah validasi gagal (atribut data-buka dari server).
+document.querySelectorAll('dialog[data-buka]').forEach((dialog) => dialog.showModal());
