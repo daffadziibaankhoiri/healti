@@ -68,14 +68,14 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 3.1 | Halaman **Beranda** (landing) dengan tombol Masuk dan Daftar. | | [ ] |
-| 3.2 | **Registrasi**. Peran dan status diisi di server (staff, menunggu), bukan dari form. | | [ ] |
-| 3.3 | **Login dan logout**: tolak akun berstatus menunggu/nonaktif dengan pesan yang jelas, batasi 5 percobaan per menit, dan regenerasi session setelah login. | | [ ] |
-| 3.4 | **Reset kata sandi** lewat email (bawaan Laravel), atau reset oleh Owner (sesuai keputusan tim). | | [ ] |
-| 3.5 | **Gate/Policy** sesuai matriks hak akses, middleware per grup route, dan menu sidebar yang tampil sesuai peran. | | [ ] |
-| 3.6 | Sembunyikan **HPP** untuk non-Owner di level query/view, bukan hanya disembunyikan dengan CSS. | | [ ] |
-| 3.7 | Halaman **Kelola Akun** (Owner): daftar akun, setujui/tolak, ubah peran, aktifkan/nonaktifkan, tambah akun. | | [ ] |
-| 3.8 | Test: registrasi selalu berstatus menunggu, akun menunggu tidak bisa login, dan setiap peran ditolak (403) di route yang tidak diizinkan. | | [ ] |
+| 3.1 | Halaman **Beranda** (landing) dengan tombol Masuk dan Daftar. | | [x] |
+| 3.2 | **Registrasi**. Peran dan status diisi di server (staff, menunggu), bukan dari form. | | [x] |
+| 3.3 | **Login dan logout**: tolak akun berstatus menunggu/nonaktif dengan pesan yang jelas, batasi 5 percobaan per menit, dan regenerasi session setelah login. | | [x] |
+| 3.4 | **Reset kata sandi** lewat email (bawaan Laravel), atau reset oleh Owner (sesuai keputusan tim). | | [x] |
+| 3.5 | **Gate/Policy** sesuai matriks hak akses, middleware per grup route, dan menu sidebar yang tampil sesuai peran. | | [x] |
+| 3.6 | Sembunyikan **HPP** untuk non-Owner di level query/view, bukan hanya disembunyikan dengan CSS. | | [x] |
+| 3.7 | Halaman **Kelola Akun** (Owner): daftar akun, setujui/tolak, ubah peran, aktifkan/nonaktifkan, tambah akun. | | [x] |
+| 3.8 | Test: registrasi selalu berstatus menunggu, akun menunggu tidak bisa login, dan setiap peran ditolak (403) di route yang tidak diizinkan. | | [x] |
 
 ---
 
