@@ -13,6 +13,22 @@ services:
       db:
         condition: service_healthy
 
+  scheduler:
+    build: .
+    command: php artisan schedule:work
+    volumes: &app-volumes
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    depends_on: &app-depends
+      db:
+        condition: service_healthy
+
+  queue:
+    build: .
+    command: php artisan queue:work --tries=3
+    volumes: *app-volumes
+    depends_on: *app-depends
+
   db:
     image: mariadb:11
     environment:
