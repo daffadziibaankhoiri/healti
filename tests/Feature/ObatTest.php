@@ -85,14 +85,13 @@ class ObatTest extends TestCase
         Obat::factory()->for($vitamin)->create(['nama_obat' => 'Vitamin C 100mg', 'sku' => 'OBT-VTC-100']);
         $staff = User::factory()->create();
 
-        $this->actingAs($staff)->get(route('obat.index', ['cari' => 'AMX']))
-            ->assertSee('Amoxicillin 500mg')->assertDontSee('Vitamin C 100mg');
+        // Dropdown pop-up barang masuk memuat semua obat, jadi yang dicek isi tabel, bukan seluruh HTML.
+        $namaDiTabel = fn (array $query): array => $this->actingAs($staff)->get(route('obat.index', $query))
+            ->viewData('daftarObat')->pluck('nama_obat')->all();
 
-        $this->actingAs($staff)->get(route('obat.index', ['cari' => 'suplemen']))
-            ->assertSee('Vitamin C 100mg')->assertDontSee('Amoxicillin 500mg');
-
-        $this->actingAs($staff)->get(route('obat.index', ['kategori' => $vitamin->getKey()]))
-            ->assertSee('Vitamin C 100mg')->assertDontSee('Amoxicillin 500mg');
+        $this->assertSame(['Amoxicillin 500mg'], $namaDiTabel(['cari' => 'AMX']));
+        $this->assertSame(['Vitamin C 100mg'], $namaDiTabel(['cari' => 'suplemen']));
+        $this->assertSame(['Vitamin C 100mg'], $namaDiTabel(['kategori' => $vitamin->getKey()]));
     }
 
     public function test_filter_status_fefo_dan_nonaktif(): void

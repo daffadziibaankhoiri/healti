@@ -17,9 +17,14 @@
             <h1>Manajemen Obat</h1>
             <p class="subtitle">Pantau stok per batch, tanggal kedaluwarsa, dan status FEFO setiap obat.</p>
         </div>
-        @if ($bolehKelola)
-            <x-button :href="route('obat.create')"><x-icon name="plus" /> Tambah Obat</x-button>
-        @endif
+        <div class="row-actions">
+            @if ($bolehKelola)
+                <x-button variant="secondary" :href="route('obat.create')"><x-icon name="plus" /> Tambah Obat</x-button>
+            @endif
+            @can('barang-masuk')
+                <x-button data-modal-open="modal-barang-masuk"><x-icon name="package-plus" /> Terima Barang Masuk</x-button>
+            @endcan
+        </div>
     </section>
 
     <section class="panel">
@@ -175,4 +180,8 @@
 
         <x-pagination :paginator="$daftarObat" satuan="obat" label="Pagination daftar obat" />
     </section>
+
+    @can('barang-masuk')
+        @include('obat._barang-masuk')
+    @endcan
 </x-layouts.app>

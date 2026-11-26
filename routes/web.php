@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RegisterController;
@@ -42,6 +43,7 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
         Route::resource('obat', ObatController::class)->only(['create', 'store', 'edit', 'update', 'destroy'])->where(['obat' => '[0-9]+']);
         Route::patch('/obat/{obat}/pulihkan', [ObatController::class, 'pulihkan'])->withTrashed()->name('obat.pulihkan');
     });
+    Route::post('/barang-masuk', [BarangMasukController::class, 'store'])->middleware('can:barang-masuk')->name('barang-masuk.store');
     Route::get('/kategori', [KategoriController::class, 'index'])->middleware('can:kategori')->name('kategori.index');
     Route::middleware('can:obat')->group(function () {
         Route::get('/obat', [ObatController::class, 'index'])->name('obat.index');

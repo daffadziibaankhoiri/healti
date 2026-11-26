@@ -8,6 +8,12 @@ function setSidebar(open) {
     if (backdrop) backdrop.hidden = !open;
 }
 
+function nomoriBaris(daftar) {
+    daftar.querySelectorAll('[data-nomor-baris]').forEach((nomor, index) => {
+        nomor.textContent = String(index + 1);
+    });
+}
+
 function closePopovers(except) {
     document.querySelectorAll('[data-toggle]').forEach((button) => {
         const target = document.getElementById(button.dataset.toggle);
@@ -65,6 +71,27 @@ document.addEventListener('click', (event) => {
         expander.setAttribute('aria-expanded', String(open));
         expander.setAttribute('aria-label', expander.getAttribute('aria-label').replace(open ? 'Tampilkan' : 'Sembunyikan', open ? 'Sembunyikan' : 'Tampilkan'));
         expander.closest('tr')?.classList.toggle('terbuka', open);
+        return;
+    }
+
+    // Baris obat di pop-up Terima Barang Masuk: tambah dari <template>, hapus (minimal satu baris tersisa).
+    const tambahBaris = el.closest('[data-tambah-baris]');
+    if (tambahBaris) {
+        const form = tambahBaris.closest('form');
+        const daftar = form.querySelector('[data-daftar-baris]');
+        const html = form.querySelector('[data-template-baris]').innerHTML.replaceAll('__i__', String(Date.now()));
+        daftar.insertAdjacentHTML('beforeend', html);
+        nomoriBaris(daftar);
+        daftar.lastElementChild.querySelector('select')?.focus();
+        return;
+    }
+    const hapusBaris = el.closest('[data-hapus-baris]');
+    if (hapusBaris) {
+        const daftar = hapusBaris.closest('[data-daftar-baris]');
+        if (daftar.children.length > 1) {
+            hapusBaris.closest('[data-baris]').remove();
+            nomoriBaris(daftar);
+        }
         return;
     }
 

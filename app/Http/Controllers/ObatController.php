@@ -6,6 +6,7 @@ use App\Http\Requests\SimpanObatRequest;
 use App\Models\Batch;
 use App\Models\Kategori;
 use App\Models\Obat;
+use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -55,6 +56,9 @@ class ObatController extends Controller
         return view('obat.index', [
             'daftarObat' => $daftarObat,
             'daftarKategori' => $this->daftarKategori(),
+            // Pilihan untuk pop-up Terima Barang Masuk.
+            'pilihanObat' => Obat::query()->orderBy('nama_obat')->get(['id_obat', 'nama_obat', 'sku']),
+            'pilihanSupplier' => Supplier::query()->orderBy('nama')->get(['id_supplier', 'nama']),
             'cari' => $cari,
             'idKategori' => $idKategori,
             'status' => $status,

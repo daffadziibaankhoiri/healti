@@ -1299,3 +1299,12 @@ tbody tr:hover { background: var(--surface-hover); }
 a.pagination-button { display: inline-grid; place-items: center; text-decoration: none; }
 .obat-toolbar a.filter-button { text-decoration: none; }
 .batch-detail-judul strong, .batch-detail td strong { display: inline; }
+
+/* Fase 5: pop-up Terima Barang Masuk dengan beberapa baris batch. */
+.modal.modal-lebar { width: min(760px, 100%); }
+.barang-masuk-daftar { display: flex; flex-direction: column; gap: 14px; }
+.barang-masuk-baris { display: flex; flex-direction: column; gap: 12px; }
+.barang-masuk-baris .barang-masuk-obat { grid-column: 1 / -1; }
+.barang-masuk-baris [data-hapus-baris] { align-self: flex-end; }
+.barang-masuk-tambah { align-self: flex-start; }
+@media (max-width: 600px) { .modal-lebar .form-grid { grid-template-columns: 1fr; } }
