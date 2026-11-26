@@ -11,7 +11,7 @@
         @endif
         <input type="hidden" name="_modal" value="{{ $modalId }}">
         <label class="field"><span>Nama kategori</span>
-            <input name="nama_kategori" value="{{ $isi('nama_kategori') }}" placeholder="Contoh: Antibiotik" maxlength="255" required></label>
+            <input name="nama_kategori" value="{{ $isi('nama_kategori') }}" placeholder="Contoh: Obat bebas" maxlength="255" required></label>
         <label class="field"><span>Deskripsi (opsional)</span>
             <textarea name="deskripsi" class="opname-textarea" maxlength="1000">{{ $isi('deskripsi') }}</textarea></label>
         <div aria-live="assertive" aria-atomic="true">
@@ -21,7 +21,7 @@
         </div>
         <div class="modal-actions">
             <x-button variant="secondary" data-modal-close>Batal</x-button>
-            <x-button type="submit">Simpan Kategori</x-button>
+            <x-button type="submit">{{ $tombol }}</x-button>
         </div>
     </form>
 </x-modal>

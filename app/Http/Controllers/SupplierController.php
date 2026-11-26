@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SimpanSupplierRequest;
+use App\Models\Pembelian;
 use App\Models\Supplier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,15 +17,26 @@ class SupplierController extends Controller
     public function index(Request $request): View
     {
         $cari = trim((string) $request->query('cari'));
+        $cocok = fn ($query) => $query->where(fn ($query) => $query
+            ->where('nama', 'like', "%{$cari}%")
+            ->orWhere('kontak', 'like', "%{$cari}%")
+            ->orWhere('alamat', 'like', "%{$cari}%"));
 
         return view('supplier.index', [
             'daftarSupplier' => Supplier::query()
                 ->withCount('pembelian')
-                ->withMax('pembelian as restock_terakhir', 'tanggal')
-                ->when($cari !== '', fn ($query) => $query->where(fn ($query) => $query
-                    ->where('nama', 'like', "%{$cari}%")
-                    ->orWhere('kontak', 'like', "%{$cari}%")))
+                ->withSum('pembelian as nilai_pembelian', 'total')
+                ->when($cari !== '', $cocok)
                 ->orderBy('nama')
+                ->get(),
+            'totalSupplier' => Supplier::query()->count(),
+            // Panel "Riwayat Pembelian / Restock" prototipe: 5 restock terbaru, ikut tersaring pencarian.
+            'restockTerbaru' => Pembelian::query()
+                ->with('supplier:id_supplier,nama')
+                ->when($cari !== '', fn ($query) => $query->whereHas('supplier', $cocok))
+                ->latest('tanggal')
+                ->latest('id_pembelian')
+                ->limit(5)
                 ->get(),
             'cari' => $cari,
         ]);

@@ -7,9 +7,9 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MASTER DATA</p>
+            <p class="eyebrow">MANAJEMEN APOTEK</p>
             <h1>Kategori Obat</h1>
-            <p class="subtitle">Kelompokkan obat agar mudah dicari dan dilaporkan.</p>
+            <p class="subtitle">Kelola kategori dan jenis obat untuk inventaris apotek.</p>
         </div>
         @if ($bolehKelola)
             <x-button data-modal-open="modal-tambah-kategori"><x-icon name="plus" /> Tambah Kategori</x-button>
@@ -22,8 +22,8 @@
                 <thead>
                     <tr>
                         <th scope="col">Nama Kategori</th>
+                        <th scope="col">Jumlah Obat</th>
                         <th scope="col">Deskripsi</th>
-                        <th scope="col">Jumlah Obat Aktif</th>
                         @if ($bolehKelola)
                             <th scope="col">Aksi</th>
                         @endif
@@ -34,8 +34,14 @@
                         @php $id = $kategori->getKey(); @endphp
                         <tr>
                             <td><strong>{{ $kategori->nama_kategori }}</strong></td>
+                            <td>
+                                @if ($kategori->obat_count > 0)
+                                    <a class="link-button" href="{{ route('obat.index', ['kategori' => $id]) }}">{{ $kategori->obat_count }} obat</a>
+                                @else
+                                    <span class="sku">belum ada obat</span>
+                                @endif
+                            </td>
                             <td>{{ $kategori->deskripsi ?: '-' }}</td>
-                            <td><a class="link-button" href="{{ route('obat.index', ['kategori' => $id]) }}">{{ $kategori->obat_count }} obat</a></td>
                             @if ($bolehKelola)
                                 <td>
                                     <div class="row-actions">
@@ -45,7 +51,8 @@
 
                                     @include('kategori._form', [
                                         'modalId' => "modal-ubah-kategori-{$id}",
-                                        'judul' => 'Ubah Kategori',
+                                        'judul' => 'Edit Kategori',
+                                        'tombol' => 'Simpan Perubahan',
                                         'action' => route('kategori.update', $kategori),
                                         'kategori' => $kategori,
                                     ])
@@ -75,6 +82,7 @@
         @include('kategori._form', [
             'modalId' => 'modal-tambah-kategori',
             'judul' => 'Tambah Kategori',
+            'tombol' => 'Simpan Kategori',
             'action' => route('kategori.store'),
             'kategori' => null,
         ])

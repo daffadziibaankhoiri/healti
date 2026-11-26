@@ -38,8 +38,6 @@
             </table>
         </div>
 
-        @if ($daftarPembelian->hasPages())
-            <div class="obat-pagination">{{ $daftarPembelian->links() }}</div>
-        @endif
+        <x-pagination :paginator="$daftarPembelian" satuan="pembelian" label="Pagination riwayat restock" />
     </section>
 </x-layouts.app>

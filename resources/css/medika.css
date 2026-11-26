@@ -1292,3 +1292,10 @@ tbody tr:hover { background: var(--surface-hover); }
   .alert-modal-actions .primary-button,
   .alert-modal-actions .alert-danger-button { width: 100%; }
 }
+
+/* Fase 4: chevron baris obat berputar saat batch dibuka; tombol paginasi berupa tautan. */
+.expand-button svg { transition: transform .15s ease; }
+.expand-button[aria-expanded='true'] svg { transform: rotate(90deg); }
+a.pagination-button { display: inline-grid; place-items: center; text-decoration: none; }
+.obat-toolbar a.filter-button { text-decoration: none; }
+.batch-detail-judul strong, .batch-detail td strong { display: inline; }

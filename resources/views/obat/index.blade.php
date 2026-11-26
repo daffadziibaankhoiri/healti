@@ -3,13 +3,19 @@
         $bolehKelola = auth()->user()->can('kelola-master');
         $lihatHpp = auth()->user()->can('lihat-hpp');
         $rupiah = fn ($nilai): string => 'Rp '.number_format((float) $nilai, 0, ',', '.');
+        $toneFefo = [
+            App\Models\Batch::FEFO_KEDALUWARSA => 'danger',
+            App\Models\Batch::FEFO_SEGERA => 'warning',
+            App\Models\Batch::FEFO_AMAN => 'safe',
+        ];
+        $jumlahKolom = 7 + ($lihatHpp ? 1 : 0) + ($bolehKelola ? 1 : 0);
     @endphp
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MASTER DATA</p>
+            <p class="eyebrow">MANAJEMEN APOTEK</p>
             <h1>Manajemen Obat</h1>
-            <p class="subtitle">Daftar obat, stok total dari semua batch, dan harganya.</p>
+            <p class="subtitle">Pantau stok per batch, tanggal kedaluwarsa, dan status FEFO setiap obat.</p>
         </div>
         @if ($bolehKelola)
             <x-button :href="route('obat.create')"><x-icon name="plus" /> Tambah Obat</x-button>
@@ -17,76 +23,84 @@
     </section>
 
     <section class="panel">
-        <form method="GET" action="{{ route('obat.index') }}" class="table-toolbar obat-toolbar">
+        <form method="GET" action="{{ route('obat.index') }}" class="obat-toolbar">
             <div class="search-box">
-                <label class="sr-only" for="cari-obat">Cari obat berdasarkan nama atau SKU</label>
                 <x-icon name="search" />
-                <input id="cari-obat" name="cari" value="{{ $cari }}" placeholder="Cari nama obat atau SKU...">
+                <input name="cari" value="{{ $cari }}" placeholder="Cari nama obat atau SKU..." aria-label="Cari nama obat atau SKU">
             </div>
-            <div class="toolbar-filter">
-                <label class="toolbar-filter-label" for="filter-kategori-obat">Kategori</label>
-                <select id="filter-kategori-obat" name="kategori" class="filter-select" onchange="this.form.submit()">
-                    <option value="">Semua</option>
-                    @foreach ($daftarKategori as $kategori)
-                        <option value="{{ $kategori->id_kategori }}" @selected($idKategori === $kategori->id_kategori)>{{ $kategori->nama_kategori }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="toolbar-filter">
-                <label class="toolbar-filter-label" for="filter-status-obat">Status</label>
-                <select id="filter-status-obat" name="status" class="filter-select" onchange="this.form.submit()">
-                    @foreach (App\Http\Controllers\ObatController::STATUS as $nilai => $label)
-                        <option value="{{ $nilai }}" @selected($status === $nilai)>{{ $label }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <p class="toolbar-count" role="status">{{ $daftarObat->total() }} obat</p>
+            <select name="kategori" aria-label="Filter kategori obat" onchange="this.form.submit()">
+                <option value="">Semua kategori</option>
+                @foreach ($daftarKategori as $kategori)
+                    <option value="{{ $kategori->id_kategori }}" @selected($idKategori === $kategori->id_kategori)>{{ $kategori->nama_kategori }}</option>
+                @endforeach
+            </select>
+            <select name="status" aria-label="Filter status FEFO" onchange="this.form.submit()">
+                <option value="">Semua status</option>
+                @foreach (App\Http\Controllers\ObatController::STATUS as $nilai => $label)
+                    <option value="{{ $nilai }}" @selected($status === $nilai)>{{ $label }}</option>
+                @endforeach
+            </select>
+            <a class="filter-button" href="{{ route('obat.index') }}"><x-icon name="sliders-horizontal" /> Reset</a>
         </form>
 
         <div class="table-scroll" role="region" aria-label="Daftar obat" tabindex="0">
             <table>
                 <thead>
                     <tr>
+                        <th scope="col" style="width: 34px"><span class="sr-only">Buka batch</span></th>
                         <th scope="col">Nama Obat</th>
+                        <th scope="col">SKU</th>
                         <th scope="col">Kategori</th>
-                        <th scope="col">Stok</th>
-                        <th scope="col">Harga Jual</th>
+                        <th scope="col">Total Stok</th>
+                        <th scope="col">Batch Terdekat</th>
+                        <th scope="col">Status FEFO</th>
                         @if ($lihatHpp)
-                            <th scope="col">HPP</th>
+                            <th scope="col">Harga Pokok</th>
                         @endif
-                        <th scope="col">Status</th>
-                        <th scope="col">Aksi</th>
+                        @if ($bolehKelola)
+                            <th scope="col">Aksi</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($daftarObat as $obat)
                         @php
                             $id = $obat->getKey();
-                            $stok = (int) $obat->total_stok;
-                            [$toneStok, $labelStok] = match (true) {
-                                $stok === 0 => ['danger', 'Habis'],
-                                $stok <= $obat->stok_minimum => ['warning', 'Menipis'],
-                                default => ['safe', 'Aman'],
-                            };
+                            $terdekat = $obat->batchTerdekat();
                             $nonaktif = $obat->trashed();
                         @endphp
-                        <tr>
-                            <td><strong>{{ $obat->nama_obat }}</strong><span class="sku">{{ $obat->sku }}</span></td>
-                            <td>{{ $obat->kategori?->nama_kategori ?? '-' }}</td>
+                        <tr class="obat-row">
                             <td>
-                                <strong>{{ $stok }} {{ $obat->satuan }}</strong>
-                                <span class="status-pill {{ $toneStok }}"><i aria-hidden="true"></i>{{ $labelStok }}</span>
-                                <span class="sku">Minimum {{ $obat->stok_minimum }}</span>
+                                <button type="button" class="expand-button" data-expand="batch-obat-{{ $id }}" aria-expanded="false"
+                                    aria-controls="batch-obat-{{ $id }}" aria-label="Tampilkan batch {{ $obat->nama_obat }}">
+                                    <x-icon name="chevron-right" />
+                                </button>
                             </td>
-                            <td>{{ $rupiah($obat->harga_jual) }}</td>
+                            <td><strong>{{ $obat->nama_obat }}</strong></td>
+                            <td><span class="sku">{{ $obat->sku }}</span></td>
+                            <td>{{ $obat->kategori?->nama_kategori ?? '-' }}</td>
+                            <td><strong>{{ (int) $obat->total_stok }}</strong> {{ $obat->satuan }}</td>
+                            <td>
+                                @if ($terdekat)
+                                    <strong>{{ $terdekat->tgl_kedaluwarsa->translatedFormat('d M Y') }}</strong>
+                                    <span class="sku">{{ $terdekat->no_batch }}</span>
+                                @else
+                                    <span class="sku">tidak ada batch</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if ($nonaktif)
+                                    <span class="status-pill danger"><i aria-hidden="true"></i>Nonaktif</span>
+                                @else
+                                    <span class="status-pill {{ $toneFefo[$obat->status_fefo] }}"><i aria-hidden="true"></i>{{ $obat->status_fefo }}</span>
+                                @endif
+                            </td>
                             @if ($lihatHpp)
                                 <td>{{ $rupiah($obat->harga_pokok) }}</td>
                             @endif
-                            <td><span class="status-pill {{ $nonaktif ? 'danger' : 'safe' }}"><i aria-hidden="true"></i>{{ $nonaktif ? 'Nonaktif' : 'Aktif' }}</span></td>
-                            <td>
-                                <div class="row-actions">
-                                    <a class="action-link" href="{{ route('obat.show', $id) }}"><x-icon name="eye" /> Detail</a>
-                                    @if ($bolehKelola)
+                            @if ($bolehKelola)
+                                <td>
+                                    <div class="row-actions">
                                         @if ($nonaktif)
                                             <form method="POST" action="{{ route('obat.pulihkan', $id) }}">
                                                 @csrf @method('PATCH')
@@ -96,32 +110,69 @@
                                             <a class="action-link" href="{{ route('obat.edit', $id) }}"><x-icon name="pencil" /> Ubah</a>
                                             <button type="button" class="action-link danger" data-modal-open="modal-nonaktif-obat-{{ $id }}"><x-icon name="trash-2" /> Nonaktifkan</button>
                                         @endif
-                                    @endif
-                                </div>
+                                    </div>
 
-                                @if ($bolehKelola && ! $nonaktif)
-                                    <x-modal id="modal-nonaktif-obat-{{ $id }}" title="Nonaktifkan Obat" description="Obat nonaktif tidak muncul di kasir, tetapi riwayatnya tetap tersimpan.">
-                                        <form method="POST" action="{{ route('obat.destroy', $id) }}" class="modal-form">
-                                            @csrf @method('DELETE')
-                                            <p class="modal-text">Nonaktifkan <strong>{{ $obat->nama_obat }}</strong> ({{ $obat->sku }})? Obat bisa diaktifkan kembali dari filter status Nonaktif.</p>
-                                            <div class="modal-actions">
-                                                <x-button variant="secondary" data-modal-close>Batal</x-button>
-                                                <x-button type="submit">Nonaktifkan</x-button>
-                                            </div>
-                                        </form>
-                                    </x-modal>
-                                @endif
+                                    @unless ($nonaktif)
+                                        <x-modal id="modal-nonaktif-obat-{{ $id }}" title="Nonaktifkan Obat" description="Obat nonaktif tidak muncul di kasir, tetapi riwayatnya tetap tersimpan.">
+                                            <form method="POST" action="{{ route('obat.destroy', $id) }}" class="modal-form">
+                                                @csrf @method('DELETE')
+                                                <p class="modal-text">Nonaktifkan <strong>{{ $obat->nama_obat }}</strong> ({{ $obat->sku }})? Obat bisa diaktifkan kembali dari filter status Nonaktif.</p>
+                                                <div class="modal-actions">
+                                                    <x-button variant="secondary" data-modal-close>Batal</x-button>
+                                                    <x-button type="submit">Nonaktifkan</x-button>
+                                                </div>
+                                            </form>
+                                        </x-modal>
+                                    @endunless
+                                </td>
+                            @endif
+                        </tr>
+
+                        {{-- Detail batch tampil tepat di bawah baris obatnya, diurutkan FEFO oleh controller. --}}
+                        <tr class="batch-row" id="batch-obat-{{ $id }}" hidden>
+                            <td colspan="{{ $jumlahKolom }}">
+                                <div class="batch-detail">
+                                    <p class="batch-detail-judul">
+                                        Detail batch — <strong>{{ $obat->nama_obat }}</strong> ({{ $obat->sku }}) · {{ $obat->batch->count() }} batch
+                                    </p>
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">No. Batch / Lot</th>
+                                                <th scope="col">Tanggal Masuk</th>
+                                                <th scope="col">Tanggal Kedaluwarsa</th>
+                                                <th scope="col">Stok Batch</th>
+                                                <th scope="col">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse ($obat->batch as $batch)
+                                                @php $sisaHari = (int) today()->diffInDays($batch->tgl_kedaluwarsa, false); @endphp
+                                                <tr>
+                                                    <td><strong>{{ $batch->no_batch }}</strong></td>
+                                                    <td>{{ $batch->tgl_masuk->translatedFormat('d M Y') }}</td>
+                                                    <td>
+                                                        {{ $batch->tgl_kedaluwarsa->translatedFormat('d M Y') }}
+                                                        <span class="sku">{{ $sisaHari < 0 ? 'lewat '.abs($sisaHari).' hari' : $sisaHari.' hari lagi' }}</span>
+                                                    </td>
+                                                    <td><strong>{{ $batch->stok }}</strong> {{ $obat->satuan }}</td>
+                                                    <td><span class="status-pill {{ $toneFefo[$batch->status_fefo] }}"><i aria-hidden="true"></i>{{ $batch->status_fefo }}</span></td>
+                                                </tr>
+                                            @empty
+                                                <tr><td colspan="5" class="obat-kosong">Belum ada batch. Stok bertambah lewat barang masuk.</td></tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
                             </td>
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="{{ $lihatHpp ? 7 : 6 }}">Tidak ada obat yang cocok dengan filter dan pencarian ini. <a class="link-button" href="{{ route('obat.index') }}">Reset filter</a></td></tr>
+                        <tr><td class="obat-kosong" colspan="{{ $jumlahKolom }}">Tidak ada obat yang cocok dengan filter.</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        @if ($daftarObat->hasPages())
-            <div class="obat-pagination">{{ $daftarObat->links() }}</div>
-        @endif
+        <x-pagination :paginator="$daftarObat" satuan="obat" label="Pagination daftar obat" />
     </section>
 </x-layouts.app>

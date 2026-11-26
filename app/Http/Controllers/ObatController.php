@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SimpanObatRequest;
+use App\Models\Batch;
 use App\Models\Kategori;
 use App\Models\Obat;
 use Illuminate\Database\Eloquent\Collection;
@@ -12,30 +13,43 @@ use Illuminate\View\View;
 
 /**
  * Manajemen Obat (UC04). Halaman yang menampilkan obat memuatnya lewat scope `untukPengguna`
- * agar HPP tidak terbawa ke view non-Owner. Hapus = nonaktifkan (soft delete).
+ * agar HPP tidak terbawa ke view non-Owner. Detail batch tampil sebagai baris expand di daftar.
+ * Hapus = nonaktifkan (soft delete).
  */
 class ObatController extends Controller
 {
-    public const STATUS = ['aktif' => 'Aktif', 'nonaktif' => 'Nonaktif', 'semua' => 'Semua'];
+    /**
+     * Opsi filter status: status FEFO seperti prototipe medika, plus obat yang dinonaktifkan.
+     */
+    public const STATUS = [
+        Batch::FEFO_AMAN => 'Aman',
+        Batch::FEFO_SEGERA => 'Segera Kadaluwarsa',
+        Batch::FEFO_KEDALUWARSA => 'Kadaluwarsa',
+        'nonaktif' => 'Nonaktif',
+    ];
 
     public function index(Request $request): View
     {
         $cari = trim((string) $request->query('cari'));
         $idKategori = (int) $request->query('kategori');
-        $status = array_key_exists((string) $request->query('status'), self::STATUS) ? $request->query('status') : 'aktif';
+        $status = array_key_exists((string) $request->query('status'), self::STATUS) ? (string) $request->query('status') : '';
 
         $daftarObat = Obat::query()
             ->untukPengguna($request->user())
-            ->with('kategori:id_kategori,nama_kategori')
+            ->with([
+                'kategori:id_kategori,nama_kategori',
+                'batch' => fn ($query) => $query->orderBy('tgl_kedaluwarsa')->orderBy('id_batch'),
+            ])
             ->withSum('batch as total_stok', 'stok')
             ->when($status === 'nonaktif', fn ($query) => $query->onlyTrashed())
-            ->when($status === 'semua', fn ($query) => $query->withTrashed())
+            ->when($status !== '' && $status !== 'nonaktif', fn ($query) => $query->berstatusFefo($status))
             ->when($idKategori > 0, fn ($query) => $query->where('id_kategori', $idKategori))
             ->when($cari !== '', fn ($query) => $query->where(fn ($query) => $query
                 ->where('nama_obat', 'like', "%{$cari}%")
-                ->orWhere('sku', 'like', "%{$cari}%")))
+                ->orWhere('sku', 'like', "%{$cari}%")
+                ->orWhereHas('kategori', fn ($query) => $query->where('nama_kategori', 'like', "%{$cari}%"))))
             ->orderBy('nama_obat')
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
 
         return view('obat.index', [
@@ -47,23 +61,6 @@ class ObatController extends Controller
         ]);
     }
 
-    /**
-     * Detail obat: batch diurutkan FEFO (kedaluwarsa paling dekat lebih dulu).
-     */
-    public function show(Request $request, int $obat): View
-    {
-        $obat = $this->cariObat($request, $obat);
-
-        return view('obat.show', [
-            'obat' => $obat,
-            'daftarBatch' => $obat->batch()
-                ->with('supplier:id_supplier,nama')
-                ->orderBy('tgl_kedaluwarsa')
-                ->orderBy('id_batch')
-                ->get(),
-        ]);
-    }
-
     public function create(): View
     {
         return view('obat.form', ['obat' => new Obat, 'daftarKategori' => $this->daftarKategori()]);
@@ -71,10 +68,10 @@ class ObatController extends Controller
 
     public function store(SimpanObatRequest $request): RedirectResponse
     {
-        // shortcut: obat dari non-Owner disimpan dengan HPP 0 sampai Owner mengisinya; ganti bila HPP diambil otomatis dari harga beli batch.
+        // shortcut: obat dari non-Owner disimpan dengan HPP 0; Fase 5 (barang masuk) mengisinya dari harga beli batch.
         $obat = Obat::query()->create(['harga_pokok' => 0, ...$request->validated()]);
 
-        return to_route('obat.show', $obat)->with('success', "Obat {$obat->nama_obat} ditambahkan.");
+        return to_route('obat.index')->with('success', "Obat {$obat->nama_obat} ditambahkan.");
     }
 
     public function edit(Request $request, int $obat): View
@@ -86,7 +83,7 @@ class ObatController extends Controller
     {
         $obat->update($request->validated());
 
-        return to_route('obat.show', $obat)->with('success', "Obat {$obat->nama_obat} diperbarui.");
+        return to_route('obat.index')->with('success', "Obat {$obat->nama_obat} diperbarui.");
     }
 
     public function destroy(Obat $obat): RedirectResponse

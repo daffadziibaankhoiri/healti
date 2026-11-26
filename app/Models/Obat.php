@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -52,6 +53,51 @@ class Obat extends Model
                 array_diff([$this->getKeyName(), ...$this->getFillable(), 'created_at', 'updated_at', 'deleted_at'], ['harga_pokok']),
             ));
         }
+    }
+
+    /**
+     * Status FEFO obat = status batch berstok dengan kedaluwarsa terdekat (prototipe medika: statusObat).
+     * Obat tanpa batch berstok dianggap Kedaluwarsa. Muat relasi `batch` lebih dulu agar tidak N+1.
+     *
+     * @return Attribute<string, never>
+     */
+    protected function statusFefo(): Attribute
+    {
+        return Attribute::get(fn (): string => $this->batchTerdekat()?->status_fefo ?? Batch::FEFO_KEDALUWARSA);
+    }
+
+    /**
+     * Batch berstok yang akan keluar lebih dulu menurut FEFO.
+     */
+    public function batchTerdekat(): ?Batch
+    {
+        return $this->batch->where('stok', '>', 0)->sortBy('tgl_kedaluwarsa')->first();
+    }
+
+    /**
+     * Versi SQL dari accessor `status_fefo`, supaya filter tetap benar saat dipaginasi.
+     *
+     * @param  Builder<Obat>  $query
+     */
+    #[Scope]
+    protected function berstatusFefo(Builder $query, string $status): void
+    {
+        $hariIni = today()->toDateString();
+        $batasSegera = today()->addDays(PengaturanNotifikasi::ambangHari())->toDateString();
+        $berstok = fn (Builder $batch) => $batch->where('stok', '>', 0);
+
+        match ($status) {
+            Batch::FEFO_AMAN => $query
+                ->whereHas('batch', $berstok)
+                ->whereDoesntHave('batch', fn (Builder $batch) => $berstok($batch)->whereDate('tgl_kedaluwarsa', '<=', $batasSegera)),
+            Batch::FEFO_SEGERA => $query
+                ->whereHas('batch', fn (Builder $batch) => $berstok($batch)->whereBetween('tgl_kedaluwarsa', [$hariIni, $batasSegera]))
+                ->whereDoesntHave('batch', fn (Builder $batch) => $berstok($batch)->whereDate('tgl_kedaluwarsa', '<', $hariIni)),
+            Batch::FEFO_KEDALUWARSA => $query->where(fn (Builder $query) => $query
+                ->whereDoesntHave('batch', $berstok)
+                ->orWhereHas('batch', fn (Builder $batch) => $berstok($batch)->whereDate('tgl_kedaluwarsa', '<', $hariIni))),
+            default => null,
+        };
     }
 
     /**

@@ -10,7 +10,7 @@
             <h1>{{ $judul }}</h1>
             <p class="subtitle">{{ $ubah ? $obat->nama_obat.' · '.$obat->sku : 'Stok obat bertambah lewat barang masuk per batch.' }}</p>
         </div>
-        <x-button variant="secondary" :href="$ubah ? route('obat.show', $obat->getKey()) : route('obat.index')"><x-icon name="arrow-left" /> Kembali</x-button>
+        <x-button variant="secondary" :href="route('obat.index')"><x-icon name="arrow-left" /> Kembali</x-button>
     </section>
 
     @if ($errors->any())
@@ -47,7 +47,7 @@
                 @endcan
             </div>
             <div class="modal-actions">
-                <x-button variant="secondary" :href="$ubah ? route('obat.show', $obat->getKey()) : route('obat.index')">Batal</x-button>
+                <x-button variant="secondary" :href="route('obat.index')">Batal</x-button>
                 <x-button type="submit">Simpan Obat</x-button>
             </div>
         </form>

@@ -56,6 +56,18 @@ document.addEventListener('click', (event) => {
     }
     if (!el.closest('.profile-popover, .notification-popover')) closePopovers();
 
+    // Baris batch di bawah baris obat (halaman Manajemen Obat).
+    const expander = el.closest('[data-expand]');
+    if (expander) {
+        const target = document.getElementById(expander.dataset.expand);
+        const open = target.hidden;
+        target.hidden = !open;
+        expander.setAttribute('aria-expanded', String(open));
+        expander.setAttribute('aria-label', expander.getAttribute('aria-label').replace(open ? 'Tampilkan' : 'Sembunyikan', open ? 'Sembunyikan' : 'Tampilkan'));
+        expander.closest('tr')?.classList.toggle('terbuka', open);
+        return;
+    }
+
     const opener = el.closest('[data-modal-open]');
     if (opener) return document.getElementById(opener.dataset.modalOpen)?.showModal();
     if (el.closest('[data-modal-close]')) return el.closest('dialog')?.close();

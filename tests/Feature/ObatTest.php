@@ -78,32 +78,76 @@ class ObatTest extends TestCase
         $this->assertSame('Paracetamol Baru', $obat->refresh()->nama_obat);
     }
 
-    public function test_cari_dan_filter_kategori_serta_status(): void
+    public function test_cari_nama_sku_kategori_dan_filter_kategori(): void
     {
-        $vitamin = Kategori::factory()->create();
+        $vitamin = Kategori::factory()->create(['nama_kategori' => 'Suplemen']);
         Obat::factory()->create(['nama_obat' => 'Amoxicillin 500mg', 'sku' => 'OBT-AMX-500']);
         Obat::factory()->for($vitamin)->create(['nama_obat' => 'Vitamin C 100mg', 'sku' => 'OBT-VTC-100']);
-        Obat::factory()->create(['nama_obat' => 'Ibuprofen 400mg', 'sku' => 'OBT-IBU-400'])->delete();
         $staff = User::factory()->create();
 
         $this->actingAs($staff)->get(route('obat.index', ['cari' => 'AMX']))
             ->assertSee('Amoxicillin 500mg')->assertDontSee('Vitamin C 100mg');
 
-        $this->actingAs($staff)->get(route('obat.index', ['kategori' => $vitamin->getKey()]))
+        $this->actingAs($staff)->get(route('obat.index', ['cari' => 'suplemen']))
             ->assertSee('Vitamin C 100mg')->assertDontSee('Amoxicillin 500mg');
 
-        $this->actingAs($staff)->get(route('obat.index'))->assertDontSee('Ibuprofen 400mg');
-        $this->actingAs($staff)->get(route('obat.index', ['status' => 'nonaktif']))
-            ->assertSee('Ibuprofen 400mg')->assertDontSee('Amoxicillin 500mg');
+        $this->actingAs($staff)->get(route('obat.index', ['kategori' => $vitamin->getKey()]))
+            ->assertSee('Vitamin C 100mg')->assertDontSee('Amoxicillin 500mg');
     }
 
-    public function test_daftar_obat_dipaginasi(): void
+    public function test_filter_status_fefo_dan_nonaktif(): void
     {
-        Obat::factory()->count(12)->create();
+        $aman = Obat::factory()->create(['nama_obat' => 'Obat Aman']);
+        Batch::factory()->for($aman)->create(['tgl_kedaluwarsa' => today()->addYear()]);
+        // Batch kedaluwarsa yang stoknya habis tidak ikut menentukan status.
+        Batch::factory()->for($aman)->create(['tgl_kedaluwarsa' => today()->subDay(), 'stok' => 0]);
+
+        $segera = Obat::factory()->create(['nama_obat' => 'Obat Segera']);
+        Batch::factory()->for($segera)->create(['tgl_kedaluwarsa' => today()->addDays(10)]);
+        Batch::factory()->for($segera)->create(['tgl_kedaluwarsa' => today()->addYear()]);
+
+        $lewat = Obat::factory()->create(['nama_obat' => 'Obat Lewat']);
+        Batch::factory()->for($lewat)->create(['tgl_kedaluwarsa' => today()->subDay()]);
+
+        Obat::factory()->create(['nama_obat' => 'Obat Tanpa Batch']);
+        Obat::factory()->create(['nama_obat' => 'Obat Nonaktif'])->delete();
+
+        $harapan = [
+            Batch::FEFO_AMAN => ['Obat Aman'],
+            Batch::FEFO_SEGERA => ['Obat Segera'],
+            Batch::FEFO_KEDALUWARSA => ['Obat Lewat', 'Obat Tanpa Batch'],
+            'nonaktif' => ['Obat Nonaktif'],
+            '' => ['Obat Aman', 'Obat Lewat', 'Obat Segera', 'Obat Tanpa Batch'],
+        ];
+        $staff = User::factory()->create();
+
+        foreach ($harapan as $status => $tampil) {
+            $nama = $this->actingAs($staff)->get(route('obat.index', ['status' => $status]))
+                ->viewData('daftarObat')->pluck('nama_obat')->all();
+
+            $this->assertSame($tampil, $nama, "Filter status '{$status}'");
+        }
+    }
+
+    public function test_status_fefo_obat_mengikuti_batch_berstok_terdekat(): void
+    {
+        $obat = Obat::factory()->create();
+        $this->assertSame(Batch::FEFO_KEDALUWARSA, $obat->status_fefo);
+
+        Batch::factory()->for($obat)->create(['tgl_kedaluwarsa' => today()->addDays(10), 'stok' => 0]);
+        Batch::factory()->for($obat)->create(['tgl_kedaluwarsa' => today()->addYear()]);
+
+        $this->assertSame(Batch::FEFO_AMAN, $obat->refresh()->status_fefo);
+    }
+
+    public function test_daftar_obat_dipaginasi_lima_per_halaman(): void
+    {
+        Obat::factory()->count(7)->create();
 
         $this->actingAs(User::factory()->create())->get(route('obat.index'))
             ->assertOk()
-            ->assertViewHas('daftarObat', fn ($daftar) => $daftar->count() === 10 && $daftar->total() === 12);
+            ->assertSee('Menampilkan 1 sampai 5 dari 7 obat')
+            ->assertViewHas('daftarObat', fn ($daftar) => $daftar->count() === 5 && $daftar->total() === 7);
     }
 
     public function test_hapus_obat_menonaktifkan_lalu_bisa_dipulihkan(): void
@@ -118,26 +162,27 @@ class ObatTest extends TestCase
         $this->assertNotSoftDeleted($obat);
     }
 
-    public function test_detail_obat_menampilkan_batch_urut_fefo_dengan_status(): void
+    public function test_baris_batch_obat_urut_fefo_dengan_status(): void
     {
         $obat = Obat::factory()->create();
         Batch::factory()->for($obat)->create(['no_batch' => 'LOT-AMAN', 'tgl_kedaluwarsa' => today()->addYear()]);
         Batch::factory()->for($obat)->create(['no_batch' => 'LOT-LEWAT', 'tgl_kedaluwarsa' => today()->subDay()]);
         Batch::factory()->for($obat)->create(['no_batch' => 'LOT-SEGERA', 'tgl_kedaluwarsa' => today()->addDays(10)]);
 
-        $this->actingAs(User::factory()->create())->get(route('obat.show', $obat))
+        $this->actingAs(User::factory()->create())->get(route('obat.index'))
             ->assertOk()
-            ->assertSeeInOrder(['LOT-LEWAT', 'Kedaluwarsa', 'LOT-SEGERA', 'Segera', 'LOT-AMAN', 'Aman']);
+            ->assertSee('data-expand="batch-obat-'.$obat->getKey().'"', false)
+            ->assertSeeInOrder(['Detail batch', 'LOT-LEWAT', 'lewat 1 hari', 'Kedaluwarsa', 'LOT-SEGERA', '10 hari lagi', 'Segera', 'LOT-AMAN', 'Aman']);
     }
 
     public function test_hpp_tidak_tampil_untuk_non_owner(): void
     {
-        $obat = Obat::factory()->create(['harga_pokok' => 12345]);
+        Obat::factory()->create(['harga_pokok' => 12345]);
 
-        foreach ([route('obat.index'), route('obat.show', $obat)] as $url) {
-            $this->actingAs(User::factory()->apoteker()->create())->get($url)->assertOk()->assertDontSee('12.345');
-            $this->actingAs(User::factory()->owner()->create())->get($url)->assertOk()->assertSee('Rp 12.345');
-        }
+        $this->actingAs(User::factory()->apoteker()->create())->get(route('obat.index'))
+            ->assertOk()->assertDontSee('Harga Pokok')->assertDontSee('12.345');
+        $this->actingAs(User::factory()->owner()->create())->get(route('obat.index'))
+            ->assertOk()->assertSee('Harga Pokok')->assertSee('Rp 12.345');
     }
 
     public function test_staff_tidak_bisa_mengelola_obat(): void

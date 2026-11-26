@@ -66,6 +66,19 @@ class SupplierTest extends TestCase
             ->assertDontSee('FKT-99999');
     }
 
+    public function test_daftar_supplier_menampilkan_nilai_pembelian_dan_restock_terbaru(): void
+    {
+        $supplier = Supplier::factory()->create(['nama' => 'PT Sehat Farma']);
+        Pembelian::factory()->for($supplier)->create(['no_faktur' => 'FKT-00001', 'total' => 100000]);
+        Pembelian::factory()->for($supplier)->create(['no_faktur' => 'FKT-00002', 'total' => 50000]);
+
+        $this->actingAs(User::factory()->create())->get(route('supplier.index'))
+            ->assertOk()
+            ->assertSee('2 transaksi')
+            ->assertSee('Rp 150.000')
+            ->assertSeeInOrder(['Riwayat Pembelian / Restock', 'FKT-00002']);
+    }
+
     public function test_staff_tidak_bisa_mengubah_supplier(): void
     {
         $this->actingAs(User::factory()->create())

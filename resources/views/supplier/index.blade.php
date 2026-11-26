@@ -3,13 +3,14 @@
         // Input tersembunyi `_modal` menandai pop-up mana yang dikirim, agar terbuka lagi saat validasi gagal.
         $modalGagal = $errors->any() ? old('_modal') : null;
         $bolehKelola = auth()->user()->can('kelola-master');
+        $rupiah = fn ($nilai): string => 'Rp '.number_format((float) $nilai, 0, ',', '.');
     @endphp
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MASTER DATA</p>
+            <p class="eyebrow">MANAJEMEN APOTEK</p>
             <h1>Manajemen Supplier</h1>
-            <p class="subtitle">Daftar pemasok obat beserta riwayat restock-nya.</p>
+            <p class="subtitle">Kelola data pemasok dan pantau riwayat pembelian obat.</p>
         </div>
         @if ($bolehKelola)
             <x-button data-modal-open="modal-tambah-supplier"><x-icon name="plus" /> Tambah Supplier</x-button>
@@ -19,21 +20,22 @@
     <section class="panel">
         <form method="GET" action="{{ route('supplier.index') }}" class="table-toolbar">
             <div class="search-box">
-                <label class="sr-only" for="cari-supplier">Cari supplier berdasarkan nama atau kontak</label>
+                <label class="sr-only" for="cari-supplier">Cari supplier berdasarkan nama, kontak, atau alamat</label>
                 <x-icon name="search" />
-                <input id="cari-supplier" name="cari" value="{{ $cari }}" placeholder="Cari nama atau kontak supplier...">
+                <input id="cari-supplier" name="cari" value="{{ $cari }}" placeholder="Cari nama, kontak, atau alamat supplier...">
             </div>
-            <p class="toolbar-count" role="status">{{ $daftarSupplier->count() }} supplier</p>
+            <p class="toolbar-count" role="status" aria-live="polite">{{ $daftarSupplier->count() }} dari {{ $totalSupplier }} supplier</p>
         </form>
 
         <div class="table-scroll" role="region" aria-label="Daftar supplier" tabindex="0">
             <table>
                 <thead>
                     <tr>
-                        <th scope="col">Nama</th>
+                        <th scope="col">Nama Supplier</th>
                         <th scope="col">Kontak</th>
                         <th scope="col">Alamat</th>
-                        <th scope="col">Restock</th>
+                        <th scope="col">Total Restock</th>
+                        <th scope="col">Nilai Pembelian</th>
                         <th scope="col">Aksi</th>
                     </tr>
                 </thead>
@@ -44,15 +46,11 @@
                             <td><strong>{{ $supplier->nama }}</strong></td>
                             <td>{{ $supplier->kontak }}</td>
                             <td>{{ $supplier->alamat ?: '-' }}</td>
-                            <td>
-                                {{ $supplier->pembelian_count }} kali
-                                @if ($supplier->restock_terakhir)
-                                    <span class="sku">Terakhir {{ \Illuminate\Support\Carbon::parse($supplier->restock_terakhir)->translatedFormat('d M Y') }}</span>
-                                @endif
-                            </td>
+                            <td>{{ $supplier->pembelian_count }} transaksi</td>
+                            <td>{{ $rupiah($supplier->nilai_pembelian) }}</td>
                             <td>
                                 <div class="row-actions">
-                                    <a class="action-link" href="{{ route('supplier.show', $supplier) }}"><x-icon name="history" /> Riwayat Restock</a>
+                                    <a class="action-link" href="{{ route('supplier.show', $supplier) }}"><x-icon name="file-text" /> Detail</a>
                                     @if ($bolehKelola)
                                         <button type="button" class="action-link" data-modal-open="modal-ubah-supplier-{{ $id }}"><x-icon name="pencil" /> Ubah</button>
                                         <button type="button" class="action-link danger" data-modal-open="modal-hapus-supplier-{{ $id }}"><x-icon name="trash-2" /> Hapus</button>
@@ -81,7 +79,41 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="5">Tidak ada supplier yang cocok. <a class="link-button" href="{{ route('supplier.index') }}">Reset pencarian</a></td></tr>
+                        <tr><td class="obat-kosong" colspan="6">Tidak ada supplier yang cocok. <a class="link-button" href="{{ route('supplier.index') }}">Reset pencarian</a></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel restock-panel">
+        <div class="panel-header">
+            <div>
+                <h2>Riwayat Pembelian / Restock</h2>
+                <p>Transaksi restock terbaru dari supplier</p>
+            </div>
+        </div>
+
+        <div class="table-scroll" role="region" aria-label="Riwayat pembelian dari supplier" tabindex="0">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">No. Faktur</th>
+                        <th scope="col">Supplier</th>
+                        <th scope="col">Tanggal</th>
+                        <th scope="col">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($restockTerbaru as $pembelian)
+                        <tr>
+                            <td><strong>{{ $pembelian->no_faktur }}</strong></td>
+                            <td><a class="link-button" href="{{ route('supplier.show', $pembelian->id_supplier) }}">{{ $pembelian->supplier?->nama }}</a></td>
+                            <td>{{ $pembelian->tanggal->translatedFormat('d M Y') }}</td>
+                            <td>{{ $rupiah($pembelian->total) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td class="obat-kosong" colspan="4">Belum ada transaksi restock.</td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -45,7 +45,6 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
     Route::get('/kategori', [KategoriController::class, 'index'])->middleware('can:kategori')->name('kategori.index');
     Route::middleware('can:obat')->group(function () {
         Route::get('/obat', [ObatController::class, 'index'])->name('obat.index');
-        Route::get('/obat/{obat}', [ObatController::class, 'show'])->whereNumber('obat')->name('obat.show');
     });
     Route::middleware('can:supplier')->group(function () {
         Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');

@@ -11,11 +11,11 @@
         @endif
         <input type="hidden" name="_modal" value="{{ $modalId }}">
         <label class="field"><span>Nama supplier</span>
-            <input name="nama" value="{{ $isi('nama') }}" placeholder="Contoh: PT Kimia Farma Trading" maxlength="255" required></label>
-        <label class="field"><span>Kontak (telepon/WA)</span>
-            <input name="kontak" value="{{ $isi('kontak') }}" placeholder="Contoh: 0812-3456-7890" maxlength="50" required></label>
+            <input name="nama" value="{{ $isi('nama') }}" placeholder="Contoh: PT Sehat Farma" maxlength="255" required></label>
+        <label class="field"><span>Kontak</span>
+            <input name="kontak" value="{{ $isi('kontak') }}" placeholder="Nomor telepon atau email" maxlength="50" required></label>
         <label class="field"><span>Alamat (opsional)</span>
-            <textarea name="alamat" class="opname-textarea" maxlength="1000">{{ $isi('alamat') }}</textarea></label>
+            <textarea name="alamat" class="opname-textarea" placeholder="Alamat supplier" maxlength="1000">{{ $isi('alamat') }}</textarea></label>
         <div aria-live="assertive" aria-atomic="true">
             @if ($gagal)
                 <p class="form-error"><x-icon name="alert-circle" /> {{ $errors->first() }}</p>
