@@ -1,0 +1,65 @@
+name: Test dan Deploy ke VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Deploy berurutan: push baru menunggu deploy sebelumnya selesai, tidak menimpanya di tengah jalan.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, zip
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci && npm run build
+      - run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan jwt:secret --force
+      - run: php artisan test --compact
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd "${{ secrets.VPS_PATH }}"
+            export COMPOSE_FILE=compose.yaml:compose.prod.yaml
+
+            git fetch origin main
+            git reset --hard origin/main
+
+            # Image app tidak berisi Node, jadi aset Vite dibangun dengan container Node sekali pakai.
+            docker run --rm -v "$PWD":/app -w /app node:22-alpine sh -c "npm ci && npm run build"
+
+            docker compose up -d --build --remove-orphans
+            docker compose exec -T app composer install --no-dev --optimize-autoloader --no-interaction
+            docker compose exec -T app php artisan migrate --force
+            docker compose exec -T app php artisan optimize
+            docker compose exec -T app php artisan queue:restart
+            docker compose restart scheduler
+            docker image prune -f

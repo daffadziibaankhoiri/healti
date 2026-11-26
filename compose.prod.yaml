@@ -1,0 +1,27 @@
+# Override produksi di VPS: docker compose -f compose.yaml -f compose.prod.yaml up -d
+# VPS sudah menjalankan proyek Docker lain, jadi:
+# - app hanya membuka port ke 127.0.0.1 (diteruskan oleh reverse proxy/Nginx yang sudah ada di VPS),
+# - port MariaDB tidak dibuka ke luar,
+# - password database diambil dari .env produksi, bukan nilai default lokal.
+name: healti
+
+services:
+  app:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:${APP_PORT:-8081}:8000"
+
+  scheduler:
+    restart: unless-stopped
+
+  queue:
+    restart: unless-stopped
+
+  db:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
