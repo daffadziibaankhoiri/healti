@@ -85,12 +85,12 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 4.1 | CRUD **Kategori**, dengan pop-up tambah/ubah. Kategori yang masih dipakai obat tidak bisa dihapus. | | [ ] |
-| 4.2 | CRUD **Obat**: cari (nama/SKU), filter kategori/status, dan paginasi. Hapus berarti nonaktifkan (soft delete). | | [ ] |
-| 4.3 | Detail obat: daftar batch beserta indikator merah/kuning/hijau, diurutkan menurut FEFO. | | [ ] |
-| 4.4 | CRUD **Supplier**, dengan pop-up tambah. | | [ ] |
-| 4.5 | Halaman **Riwayat Restock** per supplier, dari data pembelian. | | [ ] |
-| 4.6 | Validasi form memakai Form Request di semua CRUD. | | [ ] |
+| 4.1 | CRUD **Kategori**, dengan pop-up tambah/ubah. Kategori yang masih dipakai obat tidak bisa dihapus. | | [x] |
+| 4.2 | CRUD **Obat**: cari (nama/SKU), filter kategori/status, dan paginasi. Hapus berarti nonaktifkan (soft delete). | | [x] |
+| 4.3 | Detail obat: daftar batch beserta indikator merah/kuning/hijau, diurutkan menurut FEFO. | | [x] |
+| 4.4 | CRUD **Supplier**, dengan pop-up tambah. | | [x] |
+| 4.5 | Halaman **Riwayat Restock** per supplier, dari data pembelian. | | [x] |
+| 4.6 | Validasi form memakai Form Request di semua CRUD. | | [x] |
 
 ---
 
