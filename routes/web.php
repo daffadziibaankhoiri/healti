@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'beranda')->name('beranda');
@@ -22,10 +25,7 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
 
     // shortcut: halaman menu berikut masih placeholder; diganti controller di fase masing-masing.
     $segeraHadir = [
-        'obat' => ['/obat', 'Manajemen Obat'],
-        'kategori' => ['/kategori', 'Kategori Obat'],
         'kasir' => ['/kasir', 'Kasir / Transaksi'],
-        'supplier' => ['/supplier', 'Manajemen Supplier'],
         'stock-opname' => ['/stock-opname', 'Stock Opname'],
         'laporan' => ['/laporan', 'Laporan Penjualan'],
         'pengaturan' => ['/pengaturan', 'Pengaturan'],
@@ -34,6 +34,23 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
     foreach ($segeraHadir as $hak => [$url, $judul]) {
         Route::view($url, 'segera-hadir', ['judul' => $judul])->middleware("can:{$hak}")->name("{$hak}.index");
     }
+
+    // Master data: semua peran bisa melihat, hanya `kelola-master` yang bisa mengubah.
+    Route::middleware('can:kelola-master')->group(function () {
+        Route::resource('kategori', KategoriController::class)->only(['store', 'update', 'destroy']);
+        Route::resource('supplier', SupplierController::class)->only(['store', 'update', 'destroy']);
+        Route::resource('obat', ObatController::class)->only(['create', 'store', 'edit', 'update', 'destroy'])->where(['obat' => '[0-9]+']);
+        Route::patch('/obat/{obat}/pulihkan', [ObatController::class, 'pulihkan'])->withTrashed()->name('obat.pulihkan');
+    });
+    Route::get('/kategori', [KategoriController::class, 'index'])->middleware('can:kategori')->name('kategori.index');
+    Route::middleware('can:obat')->group(function () {
+        Route::get('/obat', [ObatController::class, 'index'])->name('obat.index');
+        Route::get('/obat/{obat}', [ObatController::class, 'show'])->whereNumber('obat')->name('obat.show');
+    });
+    Route::middleware('can:supplier')->group(function () {
+        Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
+        Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
+    });
 
     Route::middleware('can:akun')->prefix('akun')->name('akun.')->controller(AkunController::class)->group(function () {
         Route::get('/', 'index')->name('index');
