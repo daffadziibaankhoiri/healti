@@ -100,10 +100,10 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 5.1 | Pop-up **Terima Barang Masuk**: pilih supplier, isi no faktur, lalu satu atau beberapa baris (obat, no batch, tgl kedaluwarsa, jumlah, harga beli). | | [ ] |
-| 5.2 | Simpan dalam satu `DB::transaction()`: header pembelian, detail pembelian, dan batch baru. HPP obat (`harga_pokok`) diperbarui dari harga beli batch terakhir, karena obat yang ditambah Apoteker masih ber-HPP 0. | | [ ] |
-| 5.3 | Validasi: tgl kedaluwarsa harus setelah hari ini, jumlah > 0, dan no batch tidak boleh duplikat untuk obat yang sama. | | [ ] |
-| 5.4 | Test: penerimaan barang menambah batch dan stok dengan benar. | | [ ] |
+| 5.1 | Pop-up **Terima Barang Masuk**: pilih supplier, isi no faktur, lalu satu atau beberapa baris (obat, no batch, tgl kedaluwarsa, jumlah, harga beli). | | [x] |
+| 5.2 | Simpan dalam satu `DB::transaction()`: header pembelian, detail pembelian, dan batch baru. HPP obat (`harga_pokok`) diperbarui dari harga beli batch terakhir, karena obat yang ditambah Apoteker masih ber-HPP 0. | | [x] |
+| 5.3 | Validasi: tgl kedaluwarsa harus setelah hari ini, jumlah > 0, dan no batch tidak boleh duplikat untuk obat yang sama. | | [x] |
+| 5.4 | Test: penerimaan barang menambah batch dan stok dengan benar. | | [x] |
 
 ---
 
