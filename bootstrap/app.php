@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BersihkanInputHtml;
 use App\Http\Middleware\PastikanAkunAktif;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['akun.aktif' => PastikanAkunAktif::class]);
+        $middleware->web(append: [BersihkanInputHtml::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })

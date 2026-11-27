@@ -129,8 +129,25 @@ class ReturTest extends TestCase
 
         $this->actingAs(User::factory()->create())->get(route('stock-opname.index', ['tab' => 'retur']))
             ->assertOk()
-            ->assertSee($retur->nomor_retur)
             ->assertDontSee(route('retur.setujui', $retur))
             ->assertDontSee('modal-ajukan-retur');
+    }
+
+    public function test_non_owner_hanya_melihat_retur_yang_ia_ajukan(): void
+    {
+        $returOrangLain = $this->returDiproses();
+        $apoteker = User::factory()->apoteker()->create();
+        $returSendiri = Retur::factory()->for($apoteker, 'pengaju')->create([
+            'id_batch' => $this->batch->getKey(),
+            'id_supplier' => $this->batch->id_supplier,
+        ]);
+
+        $this->actingAs($apoteker)->get(route('stock-opname.index', ['tab' => 'retur']))
+            ->assertSee($returSendiri->nomor_retur)
+            ->assertDontSee($returOrangLain->nomor_retur);
+
+        $this->actingAs(User::factory()->owner()->create())->get(route('stock-opname.index', ['tab' => 'retur']))
+            ->assertSee($returSendiri->nomor_retur)
+            ->assertSee($returOrangLain->nomor_retur);
     }
 }

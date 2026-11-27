@@ -6,7 +6,9 @@ use App\Enums\AlasanRetur;
 use App\Enums\StatusRetur;
 use Database\Factories\ReturFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,6 +36,19 @@ class Retur extends Model
             'status' => StatusRetur::class,
             'diputuskan_pada' => 'datetime',
         ];
+    }
+
+    /**
+     * Baris yang boleh dilihat pengguna, aturan sama dengan ReturPolicy::view().
+     *
+     * @param  Builder<Retur>  $query
+     */
+    #[Scope]
+    protected function terlihatOleh(Builder $query, User $user): void
+    {
+        if ($user->cannot('setujui-retur')) {
+            $query->where('id_pengguna', $user->getKey());
+        }
     }
 
     /**

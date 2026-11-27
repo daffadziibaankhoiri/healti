@@ -114,19 +114,35 @@ class KasirTest extends TestCase
     public function test_popup_berhasil_dan_struk_siap_cetak(): void
     {
         $this->batch('LOT-A', 10, 30);
-        $this->jual()->assertSessionHas('transaksi_baru');
+        $kasir = User::factory()->create();
+        $this->actingAs($kasir)->post(route('kasir.store'), ['items' => [$this->obat->getKey() => 3], 'bayar' => 100000])
+            ->assertSessionHas('transaksi_baru');
         $transaksi = Transaksi::query()->sole();
 
-        $this->actingAs(User::factory()->create())->withSession(['transaksi_baru' => $transaksi->getKey()])->get(route('kasir.index'))
+        $this->actingAs($kasir)->withSession(['transaksi_baru' => $transaksi->getKey()])->get(route('kasir.index'))
             ->assertSee('Transaksi Berhasil')
             ->assertSee($transaksi->no_transaksi)
             ->assertSee(route('kasir.struk', $transaksi));
 
-        $this->actingAs(User::factory()->create())->get(route('kasir.struk', [$transaksi, 'lebar' => 58]))
+        $this->actingAs($kasir)->get(route('kasir.struk', [$transaksi, 'lebar' => 58]))
             ->assertOk()
             ->assertSee('size: 58mm auto', false)
             ->assertSee('window.print()', false)
             ->assertSee('15.000');
+    }
+
+    public function test_struk_hanya_bisa_dibuka_kasirnya_sendiri_atau_owner(): void
+    {
+        $transaksi = Transaksi::factory()->create();
+
+        $this->actingAs(User::factory()->create())->get(route('kasir.struk', $transaksi))->assertForbidden();
+        $this->actingAs(User::factory()->apoteker()->create())->get(route('kasir.struk', $transaksi))->assertForbidden();
+        $this->actingAs($transaksi->pengguna)->get(route('kasir.struk', $transaksi))->assertOk();
+        $this->actingAs(User::factory()->owner()->create())->get(route('kasir.struk', $transaksi))->assertOk();
+
+        // Pop-up berhasil juga tidak bisa dipakai untuk mengintip transaksi orang lain.
+        $this->actingAs(User::factory()->create())->withSession(['transaksi_baru' => $transaksi->getKey()])->get(route('kasir.index'))
+            ->assertDontSee($transaksi->no_transaksi);
     }
 
     public function test_halaman_kasir_menandai_obat_kedaluwarsa_dan_tidak_memuat_hpp(): void

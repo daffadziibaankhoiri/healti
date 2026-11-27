@@ -59,13 +59,19 @@ class SimpanBarangMasukRequest extends FormRequest
                     return;
                 }
 
+                $items = array_values($this->input('items'));
+                // Satu query untuk semua baris (bukan satu query per baris), lalu dicocokkan di memori.
+                $sudahDiDatabase = Batch::query()
+                    ->whereIn('id_obat', array_column($items, 'id_obat'))
+                    ->whereIn('no_batch', array_map(fn (array $item): string => trim($item['no_batch']), $items))
+                    ->get(['id_obat', 'no_batch'])
+                    ->mapWithKeys(fn (Batch $batch): array => [$batch->id_obat.'|'.mb_strtolower($batch->no_batch) => true])
+                    ->all();
+
                 $sudahDipakai = [];
-                foreach (array_values($this->input('items')) as $urutan => $item) {
+                foreach ($items as $urutan => $item) {
                     $kunci = $item['id_obat'].'|'.mb_strtolower(trim($item['no_batch']));
-                    $sudahAda = isset($sudahDipakai[$kunci]) || Batch::query()
-                        ->where('id_obat', $item['id_obat'])
-                        ->where('no_batch', trim($item['no_batch']))
-                        ->exists();
+                    $sudahAda = isset($sudahDipakai[$kunci]) || isset($sudahDiDatabase[$kunci]);
 
                     if ($sudahAda) {
                         $validator->errors()->add("items.{$urutan}.no_batch", 'Baris '.($urutan + 1).": no batch {$item['no_batch']} sudah tercatat untuk obat ini.");

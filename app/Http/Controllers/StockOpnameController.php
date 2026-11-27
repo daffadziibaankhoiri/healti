@@ -44,6 +44,7 @@ class StockOpnameController extends Controller
             ->withQueryString();
 
         $riwayatRetur = Retur::query()
+            ->terlihatOleh($request->user())
             ->with(['batch.obat', 'supplier', 'pengaju'])
             ->latest('id_retur')
             ->paginate(10, pageName: 'halaman_retur')

@@ -31,7 +31,7 @@ class KasirController extends Controller
             ->get();
 
         $transaksiBaru = session('transaksi_baru')
-            ? Transaksi::query()->with('detail.batch.obat')->find(session('transaksi_baru'))
+            ? Transaksi::query()->terlihatOleh($request->user())->with('detail.batch.obat')->find(session('transaksi_baru'))
             : null;
 
         return view('kasir.index', compact('daftarObat', 'transaksiBaru'));

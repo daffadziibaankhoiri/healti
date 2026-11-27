@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Database\Factories\TransaksiFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,6 +30,19 @@ class Transaksi extends Model
             'bayar' => 'decimal:2',
             'kembalian' => 'decimal:2',
         ];
+    }
+
+    /**
+     * Baris yang boleh dilihat pengguna, aturan sama dengan TransaksiPolicy::view().
+     *
+     * @param  Builder<Transaksi>  $query
+     */
+    #[Scope]
+    protected function terlihatOleh(Builder $query, User $user): void
+    {
+        if ($user->cannot('laporan')) {
+            $query->where('id_pengguna', $user->getKey());
+        }
     }
 
     /**

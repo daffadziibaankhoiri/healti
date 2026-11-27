@@ -62,7 +62,7 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
     Route::middleware('can:kasir')->prefix('kasir')->name('kasir.')->controller(KasirController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'store')->name('store');
-        Route::get('/{transaksi}/struk', 'struk')->name('struk');
+        Route::get('/{transaksi}/struk', 'struk')->name('struk')->can('view', 'transaksi');
     });
 
     Route::middleware('can:stock-opname')->group(function () {
