@@ -127,6 +127,10 @@ document.addEventListener('input', (event) => {
 
 // Retur: supplier terisi otomatis dari batch yang dipilih.
 document.addEventListener('change', (event) => {
+    // Filter GET (mis. periode grafik dashboard) langsung dikirim saat pilihannya berubah.
+    const otomatis = event.target instanceof Element && event.target.closest('[data-kirim-saat-berubah]');
+    if (otomatis) return otomatis.form.requestSubmit();
+
     const select = event.target instanceof HTMLSelectElement && event.target.closest('[data-pilih-batch]');
     if (!select) return;
     select.form.querySelector('[data-supplier-batch]').value = select.selectedOptions[0]?.dataset.supplier ?? '';

@@ -1,7 +1,7 @@
 FROM php:8.4-cli
 
-RUN apt-get update && apt-get install -y --no-install-recommends git unzip libzip-dev \
-    && docker-php-ext-install pdo_mysql zip opcache \
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip libzip-dev libpng-dev \
+    && docker-php-ext-install pdo_mysql zip opcache gd \
     && rm -rf /var/lib/apt/lists/*
 
 # artisan serve runs under the cli-server SAPI, so OPcache needs enable_cli

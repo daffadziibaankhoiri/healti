@@ -3,7 +3,9 @@
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangMasukController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ReturController;
@@ -24,12 +26,15 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'akun.aktif'])->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
-    Route::view('/dashboard', 'dashboard')->middleware('can:dashboard')->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->middleware('can:dashboard')->name('dashboard');
+    Route::middleware('can:laporan')->group(function () {
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/ekspor', [LaporanController::class, 'ekspor'])->name('laporan.ekspor');
+    });
 
     // shortcut: halaman menu berikut masih placeholder; diganti controller di fase masing-masing.
     $segeraHadir = [
         'kasir' => ['/kasir', 'Kasir / Transaksi'],
-        'laporan' => ['/laporan', 'Laporan Penjualan'],
         'pengaturan' => ['/pengaturan', 'Pengaturan'],
         'notifikasi' => ['/notifikasi', 'Notifikasi'],
     ];
