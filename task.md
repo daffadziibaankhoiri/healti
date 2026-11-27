@@ -128,12 +128,12 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 7.1 | Tab **Stock Opname**: pilih area, tampilkan batch, input stok fisik, dan hitung selisih otomatis. Alasan wajib diisi bila selisih tidak nol. | | [ ] |
-| 7.2 | Simpan sebagai **draf**, lalu pop-up **Simpan Adjustment** untuk finalisasi. Stok batch baru diperbarui saat final. | | [ ] |
-| 7.3 | Tab **Retur ke Supplier**: pilih batch (supplier terisi otomatis), isi jumlah dan alasan (Rusak/Kedaluwarsa). | | [ ] |
-| 7.4 | Alur status retur: Diproses, lalu Diterima atau Ditolak oleh Owner. Stok batch dikurangi saat retur disetujui Owner; bila ditolak stok tidak berubah (keputusan 0.4). | | [ ] |
-| 7.5 | Riwayat opname dan retur. | | [ ] |
-| 7.6 | Test: finalisasi opname mengubah stok, retur yang disetujui mengurangi stok, dan retur yang diajukan/ditolak tidak mengubah stok. | | [ ] |
+| 7.1 | Tab **Stock Opname**: pilih area, tampilkan batch, input stok fisik, dan hitung selisih otomatis. Alasan wajib diisi bila selisih tidak nol. | | [x] |
+| 7.2 | Simpan sebagai **draf**, lalu pop-up **Simpan Adjustment** untuk finalisasi. Stok batch baru diperbarui saat final. | | [x] |
+| 7.3 | Tab **Retur ke Supplier**: pilih batch (supplier terisi otomatis), isi jumlah dan alasan (Rusak/Kedaluwarsa). | | [x] |
+| 7.4 | Alur status retur: Diproses, lalu Diterima atau Ditolak oleh Owner. Stok batch dikurangi saat retur disetujui Owner; bila ditolak stok tidak berubah (keputusan 0.4). | | [x] |
+| 7.5 | Riwayat opname dan retur. | | [x] |
+| 7.6 | Test: finalisasi opname mengubah stok, retur yang disetujui mengurangi stok, dan retur yang diajukan/ditolak tidak mengubah stok. | | [x] |
 
 ---
 
