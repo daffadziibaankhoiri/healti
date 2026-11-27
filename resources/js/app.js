@@ -136,5 +136,92 @@ document.addEventListener('change', (event) => {
     select.form.querySelector('[data-supplier-batch]').value = select.selectedOptions[0]?.dataset.supplier ?? '';
 });
 
+// Kasir: keranjang di browser hanya untuk tampilan; server menghitung ulang harga, FEFO, dan stok saat simpan.
+const kasirForm = document.querySelector('[data-kasir-form]');
+if (kasirForm) {
+    const keranjang = kasirForm.querySelector('[data-kasir-keranjang]');
+    const bayar = kasirForm.querySelector('[data-kasir-bayar]');
+    const rupiah = (nilai) => `Rp ${Math.round(nilai).toLocaleString('id-ID')}`;
+
+    const hitung = () => {
+        let total = 0;
+        keranjang.querySelectorAll('[data-kasir-baris]').forEach((baris) => {
+            total += Number(baris.dataset.harga) * (Number(baris.querySelector('[data-kasir-jumlah]').value) || 0);
+        });
+        const uang = Number(bayar.value) || 0;
+        kasirForm.querySelector('[data-kasir-total]').textContent = rupiah(total);
+        kasirForm.querySelector('[data-kasir-kembalian]').textContent = uang >= total ? rupiah(uang - total) : '-';
+        kasirForm.querySelector('[data-kasir-kosong-keranjang]').hidden = keranjang.children.length > 0;
+        kasirForm.querySelector('[data-kasir-simpan]').disabled = keranjang.children.length === 0 || bayar.value === '' || uang < total;
+    };
+
+    const tambah = (tombol, jumlah = 1) => {
+        const tolak = document.querySelector('[data-kasir-tolak]');
+        if (tombol.dataset.kedaluwarsa === '1') {
+            tolak.querySelector('[data-kasir-tolak-nama]').textContent = tombol.dataset.nama;
+            tolak.hidden = false;
+            return;
+        }
+        const id = tombol.dataset.kasirObat;
+        let baris = keranjang.querySelector(`[data-kasir-baris][data-id="${id}"]`);
+        if (!baris) {
+            keranjang.append(kasirForm.querySelector('[data-kasir-template]').content.cloneNode(true));
+            baris = keranjang.lastElementChild;
+            Object.assign(baris.dataset, { id, harga: tombol.dataset.harga });
+            baris.querySelectorAll('[data-isi]').forEach((el) => {
+                el.textContent = el.dataset.isi === 'harga' ? rupiah(tombol.dataset.harga) : (el.dataset.awalan ?? '') + tombol.dataset[el.dataset.isi];
+            });
+            baris.querySelectorAll('button[aria-label]').forEach((el) => el.setAttribute('aria-label', `${el.getAttribute('aria-label')} ${tombol.dataset.nama}`));
+            baris.querySelector('[data-kasir-jumlah]').setAttribute('aria-label', `Jumlah ${tombol.dataset.nama}`);
+            const input = baris.querySelector('[data-kasir-jumlah]');
+            Object.assign(input, { name: `items[${id}]`, max: tombol.dataset.stok, value: 0 });
+        }
+        const input = baris.querySelector('[data-kasir-jumlah]');
+        input.value = Math.min(Number(input.value) + jumlah, Number(input.max));
+        hitung();
+    };
+
+    document.addEventListener('click', (event) => {
+        const el = event.target instanceof Element ? event.target : null;
+        const obat = el?.closest('[data-kasir-obat]');
+        if (obat) return tambah(obat);
+        const ubah = el?.closest('[data-kasir-ubah]');
+        if (ubah) {
+            const baris = ubah.closest('[data-kasir-baris]');
+            const input = baris.querySelector('[data-kasir-jumlah]');
+            const jumlah = Number(input.value) + Number(ubah.dataset.kasirUbah);
+            if (jumlah < 1) baris.remove();
+            else input.value = Math.min(jumlah, Number(input.max));
+            return hitung();
+        }
+        const hapus = el?.closest('[data-kasir-hapus]');
+        if (hapus) {
+            hapus.closest('[data-kasir-baris]').remove();
+            return hitung();
+        }
+        if (el?.closest('[data-kasir-tolak-tutup]')) document.querySelector('[data-kasir-tolak]').hidden = true;
+    });
+
+    document.addEventListener('input', (event) => {
+        if (event.target.matches?.('[data-kasir-cari]')) {
+            const kata = event.target.value.trim().toLowerCase();
+            let ada = 0;
+            document.querySelectorAll('[data-kasir-obat]').forEach((tombol) => {
+                tombol.hidden = !tombol.dataset.cari.includes(kata);
+                ada += tombol.hidden ? 0 : 1;
+            });
+            document.querySelector('[data-kasir-kosong]').hidden = ada > 0;
+        }
+        if (event.target.matches?.('[data-kasir-jumlah], [data-kasir-bayar]')) hitung();
+    });
+
+    // Isi keranjang lagi setelah validasi server gagal.
+    Object.entries(JSON.parse(kasirForm.dataset.keranjangAwal || '{}')).forEach(([id, jumlah]) => {
+        const tombol = document.querySelector(`[data-kasir-obat="${id}"]`);
+        if (tombol) tambah(tombol, jumlah);
+    });
+    hitung();
+}
+
 // Modal yang harus terbuka lagi setelah validasi gagal (atribut data-buka dari server).
 document.querySelectorAll('dialog[data-buka]').forEach((dialog) => dialog.showModal());

@@ -4,6 +4,7 @@ use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KasirController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ObatController;
@@ -34,7 +35,6 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
 
     // shortcut: halaman menu berikut masih placeholder; diganti controller di fase masing-masing.
     $segeraHadir = [
-        'kasir' => ['/kasir', 'Kasir / Transaksi'],
         'pengaturan' => ['/pengaturan', 'Pengaturan'],
         'notifikasi' => ['/notifikasi', 'Notifikasi'],
     ];
@@ -57,6 +57,12 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
     Route::middleware('can:supplier')->group(function () {
         Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
         Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
+    });
+
+    Route::middleware('can:kasir')->prefix('kasir')->name('kasir.')->controller(KasirController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{transaksi}/struk', 'struk')->name('struk');
     });
 
     Route::middleware('can:stock-opname')->group(function () {
