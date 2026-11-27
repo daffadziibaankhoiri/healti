@@ -143,11 +143,11 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 8.1 | **Dashboard per peran** (Owner, Apoteker, Staff), berisi kartu ringkasan: total obat, stok menipis, segera kedaluwarsa, sudah kedaluwarsa, dan penjualan hari ini. | | [ ] |
-| 8.2 | Grafik penjualan (harian/bulanan), memakai library chart ringan, misalnya Chart.js. | | [ ] |
-| 8.3 | Halaman **Laporan Penjualan** (khusus Owner): filter rentang tanggal/bulan, total penjualan, laba (dari harga_pokok), obat terlaris, dan daftar dead stock. | | [ ] |
-| 8.4 | Pop-up **Ekspor Laporan**: XLSX (`maatwebsite/excel`) dan PDF (`barryvdh/laravel-dompdf`), sesuai keputusan 0.3. | | [ ] |
-| 8.5 | Test: Apoteker dan Staff ditolak saat membuka laporan, dan angka laporan sesuai data transaksi. | | [ ] |
+| 8.1 | **Dashboard per peran** (Owner, Apoteker, Staff), berisi kartu ringkasan: total obat, stok menipis, segera kedaluwarsa, sudah kedaluwarsa, dan penjualan hari ini. | | [x] |
+| 8.2 | Grafik penjualan (harian/bulanan), memakai library chart ringan, misalnya Chart.js. | | [x] |
+| 8.3 | Halaman **Laporan Penjualan** (khusus Owner): filter rentang tanggal/bulan, total penjualan, laba (dari harga_pokok), obat terlaris, dan daftar dead stock. | | [x] |
+| 8.4 | Pop-up **Ekspor Laporan**: XLSX (`maatwebsite/excel`) dan PDF (`barryvdh/laravel-dompdf`), sesuai keputusan 0.3. | | [x] |
+| 8.5 | Test: Apoteker dan Staff ditolak saat membuka laporan, dan angka laporan sesuai data transaksi. | | [x] |
 
 ---
 
