@@ -7,6 +7,7 @@ use App\Enums\StatusRetur;
 use Database\Factories\ReturFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,6 +34,14 @@ class Retur extends Model
             'status' => StatusRetur::class,
             'diputuskan_pada' => 'datetime',
         ];
+    }
+
+    /**
+     * @return Attribute<string, never>
+     */
+    protected function nomorRetur(): Attribute
+    {
+        return Attribute::get(fn (): string => 'RTR-'.str_pad((string) $this->getKey(), 4, '0', STR_PAD_LEFT));
     }
 
     /**

@@ -12,4 +12,13 @@ enum StatusRetur: string
     {
         return ucfirst($this->value);
     }
+
+    public function tone(): string
+    {
+        return match ($this) {
+            self::Diproses => 'warning',
+            self::Diterima => 'safe',
+            self::Ditolak => 'danger',
+        };
+    }
 }

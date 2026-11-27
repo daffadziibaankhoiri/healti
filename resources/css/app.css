@@ -40,3 +40,7 @@ dialog.modal::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
 
 /* Pilihan radio aktif tanpa JS (prototipe memakai kelas .active dari React). */
 .pilihan:has(input:checked) { border-color: var(--primary); background: var(--primary-bg); }
+
+/* Prototipe opname per obat tanpa kolom alasan; di sini alasan diisi per batch. */
+.opname-input.opname-alasan { width: 190px; text-align: left; }
+.opname-input[aria-invalid='true'] { border-color: var(--danger); background: var(--danger-bg-strong); }

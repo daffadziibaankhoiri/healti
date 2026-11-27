@@ -19,6 +19,11 @@ class StockOpname extends Model
     use HasFactory;
 
     /**
+     * Area penyimpanan yang bisa dipilih saat opname (mengikuti prototipe medika).
+     */
+    public const AREA = ['Semua Area', 'Gudang Utama', 'Rak Depan', 'Rak Belakang', 'Kulkas'];
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array

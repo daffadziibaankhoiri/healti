@@ -115,5 +115,22 @@ document.addEventListener('keydown', (event) => {
     setSidebar(false);
 });
 
+// Stock opname: selisih dihitung ulang saat stok fisik diketik (server tetap menghitung ulang saat simpan).
+document.addEventListener('input', (event) => {
+    const input = event.target instanceof HTMLInputElement && event.target.closest('[data-opname-fisik]');
+    if (!input) return;
+    const selisih = (Number(input.value) || 0) - Number(input.dataset.stok);
+    const badge = input.closest('tr').querySelector('[data-selisih]');
+    badge.textContent = selisih > 0 ? `+${selisih}` : String(selisih);
+    badge.className = `selisih ${selisih > 0 ? 'selisih-naik' : selisih < 0 ? 'selisih-turun' : 'selisih-nihil'}`;
+});
+
+// Retur: supplier terisi otomatis dari batch yang dipilih.
+document.addEventListener('change', (event) => {
+    const select = event.target instanceof HTMLSelectElement && event.target.closest('[data-pilih-batch]');
+    if (!select) return;
+    select.form.querySelector('[data-supplier-batch]').value = select.selectedOptions[0]?.dataset.supplier ?? '';
+});
+
 // Modal yang harus terbuka lagi setelah validasi gagal (atribut data-buka dari server).
 document.querySelectorAll('dialog[data-buka]').forEach((dialog) => dialog.showModal());

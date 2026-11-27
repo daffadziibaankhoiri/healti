@@ -6,6 +6,8 @@ use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ReturController;
+use App\Http\Controllers\StockOpnameController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,7 +29,6 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
     // shortcut: halaman menu berikut masih placeholder; diganti controller di fase masing-masing.
     $segeraHadir = [
         'kasir' => ['/kasir', 'Kasir / Transaksi'],
-        'stock-opname' => ['/stock-opname', 'Stock Opname'],
         'laporan' => ['/laporan', 'Laporan Penjualan'],
         'pengaturan' => ['/pengaturan', 'Pengaturan'],
         'notifikasi' => ['/notifikasi', 'Notifikasi'],
@@ -51,6 +52,17 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
     Route::middleware('can:supplier')->group(function () {
         Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
         Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
+    });
+
+    Route::middleware('can:stock-opname')->group(function () {
+        Route::get('/stock-opname', [StockOpnameController::class, 'index'])->name('stock-opname.index');
+        Route::post('/stock-opname', [StockOpnameController::class, 'store'])->name('stock-opname.store');
+    });
+    Route::patch('/stock-opname/{stockOpname}/finalisasi', [StockOpnameController::class, 'finalisasi'])->middleware('can:finalisasi-opname')->name('stock-opname.finalisasi');
+    Route::post('/retur', [ReturController::class, 'store'])->middleware('can:ajukan-retur')->name('retur.store');
+    Route::middleware('can:setujui-retur')->group(function () {
+        Route::patch('/retur/{retur}/setujui', [ReturController::class, 'setujui'])->name('retur.setujui');
+        Route::patch('/retur/{retur}/tolak', [ReturController::class, 'tolak'])->name('retur.tolak');
     });
 
     Route::middleware('can:akun')->prefix('akun')->name('akun.')->controller(AkunController::class)->group(function () {
