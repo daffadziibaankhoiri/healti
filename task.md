@@ -113,12 +113,12 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 6.1 | Halaman **Kasir**: cari obat dengan nama/SKU, keranjang, ubah jumlah, total, input bayar, dan hitung kembalian. | | [ ] |
-| 6.2 | **Service FEFO**: alokasikan jumlah ke batch dengan kedaluwarsa terdekat, lewati batch kedaluwarsa, dan pecah ke beberapa batch bila stok satu batch kurang. | | [ ] |
-| 6.3 | **Blokir obat kedaluwarsa**: obat yang hanya punya batch kedaluwarsa ditolak, dengan pesan jelas dan tanpa opsi override. | | [ ] |
-| 6.4 | Simpan transaksi atomik: `DB::transaction()` + `lockForUpdate()` pada batch, stok tidak boleh negatif, dan nomor transaksi unik. | | [ ] |
-| 6.5 | Pop-up **Transaksi Berhasil** dan halaman **struk siap cetak** (58/80 mm, lewat `window.print()`). | | [ ] |
-| 6.6 | Test: FEFO memilih batch terdekat, item dipecah ke dua batch, batch kedaluwarsa ditolak, dan stok kurang ditolak. | | [ ] |
+| 6.1 | Halaman **Kasir**: cari obat dengan nama/SKU, keranjang, ubah jumlah, total, input bayar, dan hitung kembalian. | | [x] |
+| 6.2 | **Service FEFO**: alokasikan jumlah ke batch dengan kedaluwarsa terdekat, lewati batch kedaluwarsa, dan pecah ke beberapa batch bila stok satu batch kurang. | | [x] |
+| 6.3 | **Blokir obat kedaluwarsa**: obat yang hanya punya batch kedaluwarsa ditolak, dengan pesan jelas dan tanpa opsi override. | | [x] |
+| 6.4 | Simpan transaksi atomik: `DB::transaction()` + `lockForUpdate()` pada batch, stok tidak boleh negatif, dan nomor transaksi unik. | | [x] |
+| 6.5 | Pop-up **Transaksi Berhasil** dan halaman **struk siap cetak** (58/80 mm, lewat `window.print()`). | | [x] |
+| 6.6 | Test: FEFO memilih batch terdekat, item dipecah ke dua batch, batch kedaluwarsa ditolak, dan stok kurang ditolak. | | [x] |
 
 ---
 
