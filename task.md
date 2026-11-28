@@ -173,10 +173,10 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 |---|---|---|---|
 | 10.1 | Cek aksesibilitas (NF06): kontras ≥ 4.5:1, target sentuh ≥ 44 px, dan navigasi keyboard. Uji dengan Lighthouse. | | [ ] |
 | 10.2 | Uji tampilan responsif di tablet dan resolusi 1366×768 (NF10). | | [ ] |
-| 10.3 | Cek keamanan: tidak ada `{!! !!}` untuk input user, CSRF aktif di semua form, dan tidak ada query mentah dengan input user. | | [ ] |
-| 10.4 | Tambahkan indeks database pada kolom pencarian dan tanggal, lalu cek N+1 query dengan `with()` (NF09). | | [ ] |
-| 10.5 | Seeder data dummy ±500 transaksi untuk uji performa. | | [ ] |
-| 10.6 | Pastikan seluruh test lulus (`composer test`). | | [ ] |
+| 10.3 | Cek keamanan: tidak ada `{!! !!}` untuk input user, CSRF aktif di semua form, dan tidak ada query mentah dengan input user. | | [x] |
+| 10.4 | Tambahkan indeks database pada kolom pencarian dan tanggal, lalu cek N+1 query dengan `with()` (NF09). | | [x] |
+| 10.5 | Seeder data dummy ±500 transaksi untuk uji performa. | | [x] |
+| 10.6 | Pastikan seluruh test lulus (`composer test`). | | [x] |
 
 ---
 
