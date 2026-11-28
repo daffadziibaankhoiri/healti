@@ -7,7 +7,9 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KasirController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\ObatController;
+use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ReturController;
 use App\Http\Controllers\StockOpnameController;
@@ -33,14 +35,15 @@ Route::middleware(['auth', 'akun.aktif'])->group(function () {
         Route::get('/laporan/ekspor', [LaporanController::class, 'ekspor'])->name('laporan.ekspor');
     });
 
-    // shortcut: halaman menu berikut masih placeholder; diganti controller di fase masing-masing.
-    $segeraHadir = [
-        'pengaturan' => ['/pengaturan', 'Pengaturan'],
-        'notifikasi' => ['/notifikasi', 'Notifikasi'],
-    ];
-    foreach ($segeraHadir as $hak => [$url, $judul]) {
-        Route::view($url, 'segera-hadir', ['judul' => $judul])->middleware("can:{$hak}")->name("{$hak}.index");
-    }
+    Route::middleware('can:pengaturan')->group(function () {
+        Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
+        Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+    });
+    Route::middleware('can:notifikasi')->prefix('notifikasi')->name('notifikasi.')->controller(NotifikasiController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::patch('/baca-semua', 'bacaSemua')->name('baca-semua');
+        Route::patch('/{notifikasi}/baca', 'baca')->name('baca');
+    });
 
     // Master data: semua peran bisa melihat, hanya `kelola-master` yang bisa mengubah.
     Route::middleware('can:kelola-master')->group(function () {

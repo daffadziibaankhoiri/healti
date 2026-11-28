@@ -15,7 +15,11 @@
     ];
     $user = auth()->user();
     $initials = $user ? collect(explode(' ', $user->nama))->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->join('') : '?';
-    $unread = 0; // Fase 9: jumlah notifikasi belum dibaca
+    $bolehNotifikasi = $user?->can('notifikasi') ?? false;
+    $unread = $bolehNotifikasi ? App\Models\Notifikasi::query()->where('status_baca', false)->count() : 0;
+    $notifikasiTerbaru = $unread > 0
+        ? App\Models\Notifikasi::query()->with('batch.obat')->where('status_baca', false)->latest('id_notifikasi')->limit(5)->get()
+        : collect();
 @endphp
 
 <!DOCTYPE html>
@@ -95,7 +99,14 @@
                         <div class="notification-popover-header">
                             <div><strong>Notifikasi</strong><span>Perlu perhatian hari ini</span></div>
                         </div>
-                        <p class="px-[18px] py-6 text-center text-[12px] text-fg-muted">Belum ada notifikasi.</p>
+                        @if ($notifikasiTerbaru->isEmpty())
+                            <p class="px-[18px] py-6 text-center text-[12px] text-fg-muted">Tidak ada notifikasi baru.</p>
+                        @else
+                            @include('notifikasi._daftar', ['daftar' => $notifikasiTerbaru])
+                        @endif
+                        @if ($bolehNotifikasi)
+                            <a class="notification-footer" href="{{ route('notifikasi.index') }}">Lihat Semua <x-icon name="arrow-right" /></a>
+                        @endif
                     </div>
                 </div>
 

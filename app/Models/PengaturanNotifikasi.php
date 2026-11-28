@@ -20,6 +20,22 @@ class PengaturanNotifikasi extends Model
 
     public const AMBANG_DEFAULT = 90;
 
+    /** WhatsApp ditunda sampai gateway siap (docs/keputusan-fase-0.md, 0.2). */
+    public const KANAL = ['email' => 'Email', 'aplikasi' => 'Hanya dalam aplikasi'];
+
+    /**
+     * Baris pengaturan satu-satunya, atau nilai default bila belum pernah disimpan.
+     */
+    public static function saatIni(): self
+    {
+        return static::query()->firstOrNew([], [
+            'ambang_hari' => self::AMBANG_DEFAULT,
+            'kanal' => 'email',
+            'jadwal' => '08:00:00',
+            'aktif' => true,
+        ]);
+    }
+
     /**
      * @return array<string, string>
      */

@@ -248,4 +248,13 @@
             </table>
         </div>
     </section>
+    @if ($popupNotifikasi->isNotEmpty())
+        <x-modal id="modal-popup-notifikasi" title="Notifikasi" description="Perlu perhatian hari ini" data-buka="true">
+            @include('notifikasi._daftar', ['daftar' => $popupNotifikasi])
+            <div class="modal-actions">
+                <x-button variant="secondary" :href="route('notifikasi.index')">Lihat Semua</x-button>
+                <x-button data-modal-close>Tutup</x-button>
+            </div>
+        </x-modal>
+    @endif
 </x-layouts.app>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Batch;
 use App\Models\DetailTransaksi;
+use App\Models\Notifikasi;
 use App\Models\Obat;
 use App\Models\Transaksi;
 use Carbon\CarbonImmutable;
@@ -49,7 +50,15 @@ class DashboardController extends Controller
             ->limit(6)
             ->get();
 
+        // Pop-up seperti NotificationPopup di prototipe: sekali per sesi login (sesi di-invalidate saat logout).
+        $popupNotifikasi = collect();
+        if ($request->user()->can('notifikasi') && ! $request->session()->has('popup_notifikasi_tampil')) {
+            $popupNotifikasi = Notifikasi::query()->with('batch.obat')->where('status_baca', false)->latest('id_notifikasi')->limit(5)->get();
+            $request->session()->put('popup_notifikasi_tampil', true);
+        }
+
         return view('dashboard', [
+            'popupNotifikasi' => $popupNotifikasi,
             'ringkasan' => $ringkasan,
             'periode' => $periode,
             'grafik' => $this->grafikPenjualan($periode),
