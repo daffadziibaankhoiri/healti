@@ -157,13 +157,13 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 9.1 | Halaman **Pengaturan** (Owner, Apoteker): ambang hari, kanal, tujuan, jam pengiriman, dan aktif/nonaktif. | | [ ] |
-| 9.2 | Command `healti:cek-kedaluwarsa`: cari batch yang sisa harinya ≤ ambang dan stok > 0, lalu buat notifikasi tanpa duplikat per batch per hari. | | [ ] |
-| 9.3 | Daftarkan command di **Scheduler** (`routes/console.php`) sesuai jam di pengaturan. | | [ ] |
-| 9.4 | **Job antrean** untuk mengirim ke Email (Laravel Mail via Resend); WhatsApp ditunda, maksimal 3 percobaan. Simpan status kirim dan pesan galat. | | [ ] |
-| 9.5 | Halaman **Notifikasi** dalam aplikasi: daftar, tandai sudah dibaca, dan badge jumlah belum dibaca di topbar. | | [ ] |
-| 9.6 | Pop-up notifikasi di dashboard saat login, mengikuti `NotificationPopup` di prototipe. | | [ ] |
-| 9.7 | Test: command membuat notifikasi yang benar tanpa duplikat. Gunakan `Http::fake()` atau `Mail::fake()` untuk pengiriman. | | [ ] |
+| 9.1 | Halaman **Pengaturan** (Owner, Apoteker): ambang hari, kanal, tujuan, jam pengiriman, dan aktif/nonaktif. | | [x] |
+| 9.2 | Command `healti:cek-kedaluwarsa`: cari batch yang sisa harinya ≤ ambang dan stok > 0, lalu buat notifikasi tanpa duplikat per batch per hari. | | [x] |
+| 9.3 | Daftarkan command di **Scheduler** (`routes/console.php`) sesuai jam di pengaturan. | | [x] |
+| 9.4 | **Job antrean** untuk mengirim ke Email (Laravel Mail via Resend); WhatsApp ditunda, maksimal 3 percobaan. Simpan status kirim dan pesan galat. | | [x] |
+| 9.5 | Halaman **Notifikasi** dalam aplikasi: daftar, tandai sudah dibaca, dan badge jumlah belum dibaca di topbar. | | [x] |
+| 9.6 | Pop-up notifikasi di dashboard saat login, mengikuti `NotificationPopup` di prototipe. | | [x] |
+| 9.7 | Test: command membuat notifikasi yang benar tanpa duplikat. Gunakan `Http::fake()` atau `Mail::fake()` untuk pengiriman. | | [x] |
 
 ---
 
