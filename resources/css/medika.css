@@ -405,6 +405,10 @@ button { cursor: pointer; }
 @media (max-width: 700px) {
   .obat-toolbar { flex-direction: column; align-items: stretch; }
   .obat-toolbar select, .obat-toolbar .search-box, .obat-toolbar .filter-button { width: 100%; min-width: 0; justify-content: center; }
+  /* flex-basis 260px menjadi TINGGI saat toolbar berbentuk kolom, sehingga muncul celah kosong di bawah kotak cari. */
+  .obat-toolbar .search-box { flex: none; }
+  /* Pesan "Belum ada ..." di tabel yang bisa digeser: rata kiri agar tidak terpotong di luar layar. */
+  .obat-kosong { text-align: left; }
   .obat-pagination { flex-direction: column; align-items: stretch; text-align: center; }
   .obat-pagination .pagination-controls { justify-content: center; }
 }.batch-row > td { padding: 0 !important; border-top: 0 !important; }
