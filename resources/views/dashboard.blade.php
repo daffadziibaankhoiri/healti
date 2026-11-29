@@ -14,7 +14,8 @@
         $perluPerhatian = $ringkasan['kedaluwarsa'] + $ringkasan['segera'] + $ringkasan['menipis'];
 
         // Grafik SVG seperti prototipe: batas atas sumbu Y dibulatkan ke angka "bulat".
-        [$lebar, $tinggiSvg, $padAtas, $padBawah] = [700, 240, 12, 26];
+        // Tanpa padding di dalam SVG: jarak atas/bawah sudah diberikan CSS (.chart-svg dan .grid-lines sama-sama inset 3px 0 25px).
+        [$lebar, $tinggiSvg, $padAtas, $padBawah] = [700, 240, 0, 0];
         $maks = max($grafik['nilai'] ?: [0]);
         $skala = 10 ** floor(log10(max($maks, 1)));
         $batasAtas = $maks <= 0 ? 1_000_000 :collect([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10])->first(fn ($langkah) => $maks <= $langkah * $skala) * $skala;
@@ -135,7 +136,7 @@
                         <path d="{{ $garis }}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
                     </svg>
                     @foreach ($titik as $p)
-                        <button type="button" class="chart-point" style="left: {{ $p['x'] / $lebar * 100 }}%; top: {{ $p['y'] / $tinggiSvg * 100 }}%"
+                        <button type="button" class="chart-point" style="left: {{ $p['x'] / $lebar * 100 }}%; top: calc(3px + (100% - 28px) * {{ round($p['y'] / $tinggiSvg, 4) }})"
                             aria-label="{{ $p['label'] }}: {{ $rupiah($p['nilai']) }}">
                             <span class="chart-tooltip" aria-hidden="true"><strong>{{ $p['label'] }}</strong><span>{{ $rupiah($p['nilai']) }}</span></span>
                         </button>
@@ -232,7 +233,7 @@
                         <tr>
                             <td><strong>{{ $obat->nama_obat }}</strong><span class="sku">{{ $obat->sku }}</span></td>
                             <td>{{ $obat->kategori?->nama_kategori ?? '-' }}</td>
-                            <td><strong @class(['low-stock' => $obat->total_stok < $obat->stok_minimum])>{{ $obat->total_stok }}</strong> unit</td>
+                            <td><strong @class(['low-stock' => $obat->total_stok < $obat->stok_minimum])>{{ $obat->total_stok }}</strong> {{ $obat->satuan }}</td>
                             <td>
                                 {{ $terdekat->tgl_kedaluwarsa->translatedFormat('d M Y') }}
                                 <span class="sku">{{ $sisa < 0 ? 'Sudah lewat '.abs($sisa).' hari' : "{$sisa} hari lagi" }}</span>
