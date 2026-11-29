@@ -68,7 +68,20 @@ class NotifikasiKedaluwarsaTest extends TestCase
 
         Mail::assertSent(NotifikasiKedaluwarsa::class, fn (NotifikasiKedaluwarsa $mail): bool => $mail->hasTo('owner@apotek.test'));
         $this->assertSame(StatusKirim::Terkirim, $notifikasi->refresh()->status_kirim);
-        (new NotifikasiKedaluwarsa(Notifikasi::query()->with('batch.obat')->get()))->assertSeeInHtml($notifikasi->pesan);
+        (new NotifikasiKedaluwarsa(Notifikasi::query()->with('batch.obat')->get()))
+            ->assertSeeInHtml($notifikasi->batch->obat->nama_obat)
+            ->assertSeeInHtml($notifikasi->batch->no_batch)
+            ->assertSeeInText($notifikasi->batch->no_batch);
+    }
+
+    public function test_email_memisahkan_batch_sudah_dan_segera_kedaluwarsa(): void
+    {
+        // Dibuat terbalik untuk memastikan email mengurutkan sendiri, bukan mengikuti urutan input.
+        Notifikasi::factory()->for(Batch::factory()->state(['no_batch' => 'SEGERA-1', 'tgl_kedaluwarsa' => today()->addDays(10)]))->create();
+        Notifikasi::factory()->for(Batch::factory()->state(['no_batch' => 'LEWAT-1', 'tgl_kedaluwarsa' => today()->subDays(5)]))->create();
+
+        (new NotifikasiKedaluwarsa(Notifikasi::query()->with('batch.obat')->get()))
+            ->assertSeeInOrderInHtml(['Sudah kedaluwarsa', 'LEWAT-1', 'Lewat 5 hari', 'Segera kedaluwarsa', 'SEGERA-1', '10 hari lagi']);
     }
 
     public function test_job_gagal_mencatat_pesan_galat(): void
