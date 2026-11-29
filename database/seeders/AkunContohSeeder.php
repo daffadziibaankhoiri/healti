@@ -25,7 +25,13 @@ class AkunContohSeeder extends Seeder
         ];
 
         foreach ($akunContoh as [$nama, $email, $password, $peran, $status]) {
-            User::query()->firstOrCreate(['email' => $email], User::factory()->raw(compact('nama', 'password', 'peran', 'status')));
+            // Tanpa factory: di production Faker tidak terpasang (composer --no-dev).
+            if (User::query()->where('email', $email)->exists()) {
+                continue;
+            }
+            User::query()->forceCreate([
+                'nama' => $nama, 'email' => $email, 'password' => $password, 'peran' => $peran, 'status' => $status, 'email_verified_at' => now(),
+            ]);
         }
     }
 }

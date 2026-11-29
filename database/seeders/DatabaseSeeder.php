@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Peran;
+use App\Enums\StatusAkun;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,10 +17,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->owner()->create([
+        // Tanpa factory: di production Faker tidak terpasang (composer --no-dev).
+        User::query()->forceCreate([
             'nama' => 'Budi Santoso',
             'email' => 'owner@healti.id',
             'password' => 'Owner123!',
+            'peran' => Peran::Owner,
+            'status' => StatusAkun::Aktif,
+            'email_verified_at' => now(),
         ]);
 
         if (app()->isProduction()) {
