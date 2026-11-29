@@ -13,6 +13,7 @@ RUN printf '%s\n' \
     'opcache.max_accelerated_files=20000' \
     'realpath_cache_size=4096K' \
     'realpath_cache_ttl=600' \
+    'expose_php=Off' \
     > /usr/local/etc/php/conf.d/perf.ini
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

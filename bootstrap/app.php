@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\BersihkanInputHtml;
 use App\Http\Middleware\PastikanAkunAktif;
+use App\Http\Middleware\TambahHeaderKeamanan;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Port app hanya terbuka ke 127.0.0.1, jadi satu-satunya pengirim adalah reverse proxy VPS.
         $middleware->trustProxies(at: '*');
+        $middleware->append(TambahHeaderKeamanan::class);
         $middleware->alias(['akun.aktif' => PastikanAkunAktif::class]);
         $middleware->web(append: [BersihkanInputHtml::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
