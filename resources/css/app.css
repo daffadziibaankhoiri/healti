@@ -50,3 +50,18 @@ dialog.modal::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
 .cart-summary .field { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; font-size: 12px; }
 .cart-summary .field input { min-height: 44px; padding: 0 12px; border: 1px solid var(--border-input); border-radius: 8px; background: var(--surface); color: var(--fg-strong); font-size: 14px; }
 .cart-summary .field input:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+
+/* Panah dropdown: panah bawaan browser menempel ke tepi dan jaraknya beda-beda per field,
+   jadi diganti chevron sendiri dengan jarak tetap. !important karena banyak aturan select
+   memakai shorthand `background:` yang ikut mereset background-image. */
+select:not([multiple]):not([size]) {
+    appearance: none;
+    padding-right: 40px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    background-size: 16px !important;
+}
+.dark select:not([multiple]):not([size]) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa0bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+}
