@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Enums\Peran;
-use App\Enums\StatusAkun;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -27,17 +25,6 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $akunContoh = [
-            ['Siti Rahayu', 'apoteker@healti.id', 'Apoteker123!', Peran::Apoteker, StatusAkun::Aktif],
-            ['Andi Wijaya', 'staff@healti.id', 'Staff123!', Peran::Staff, StatusAkun::Aktif],
-            ['Dewi Lestari', 'dewi@healti.id', 'Staff123!', Peran::Staff, StatusAkun::Menunggu],
-            ['Rizky Pratama', 'rizky@healti.id', 'Staff123!', Peran::Apoteker, StatusAkun::Nonaktif],
-        ];
-
-        foreach ($akunContoh as [$nama, $email, $password, $peran, $status]) {
-            User::factory()->create(compact('nama', 'email', 'password', 'peran', 'status'));
-        }
-
-        $this->call(DataApotekSeeder::class);
+        $this->call([AkunContohSeeder::class, DataApotekSeeder::class]);
     }
 }

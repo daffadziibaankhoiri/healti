@@ -12,7 +12,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
 /**
- * Data contoh dari prototipe medika/lib/data.ts.
+ * Data contoh dari prototipe medika/lib/data.ts. Aman dijalankan berulang: data yang sudah ada dilewati.
  */
 class DataApotekSeeder extends Seeder
 {
@@ -26,24 +26,25 @@ class DataApotekSeeder extends Seeder
 
     public function run(): void
     {
-        PengaturanNotifikasi::query()->create(['ambang_hari' => PengaturanNotifikasi::AMBANG_DEFAULT]);
+        if (PengaturanNotifikasi::query()->doesntExist()) {
+            PengaturanNotifikasi::query()->create(['ambang_hari' => PengaturanNotifikasi::AMBANG_DEFAULT]);
+        }
 
         $kategori = collect(['Antibiotik', 'Analgesik', 'Antialergi', 'Lambung', 'Vitamin'])
-            ->mapWithKeys(fn (string $nama): array => [$nama => Kategori::query()->create(['nama_kategori' => $nama])]);
+            ->mapWithKeys(fn (string $nama): array => [$nama => Kategori::query()->firstOrCreate(['nama_kategori' => $nama])]);
 
         $supplier = collect([
             ['PT Sehat Farma', '021-555-0182', 'Jakarta Selatan'],
             ['CV Medika Jaya', '0812-8901-2234', 'Bandung'],
             ['Distributor Kimia Farma', '021-700-2200', 'Jakarta Pusat'],
         ])->mapWithKeys(fn (array $data): array => [
-            $data[0] => Supplier::query()->create(['nama' => $data[0], 'kontak' => $data[1], 'alamat' => $data[2]]),
+            $data[0] => Supplier::query()->firstOrCreate(['nama' => $data[0]], ['kontak' => $data[1], 'alamat' => $data[2]]),
         ]);
 
         $geser = (int) Carbon::parse(self::HARI_INI_PROTOTIPE)->diffInDays(today());
 
         foreach ($this->daftarObat() as [$sku, $nama, $namaKategori, $satuan, $hargaJual, $hargaPokok, $daftarBatch]) {
-            $obat = Obat::query()->create([
-                'sku' => $sku,
+            $obat = Obat::withTrashed()->firstOrCreate(['sku' => $sku], [
                 'nama_obat' => $nama,
                 'id_kategori' => $kategori[$namaKategori]->id_kategori,
                 'satuan' => $satuan,
@@ -53,10 +54,8 @@ class DataApotekSeeder extends Seeder
             ]);
 
             foreach ($daftarBatch as [$noBatch, $tglMasuk, $tglKedaluwarsa, $stok, $namaSupplier]) {
-                Batch::query()->create([
-                    'id_obat' => $obat->id_obat,
+                Batch::query()->firstOrCreate(['id_obat' => $obat->id_obat, 'no_batch' => $noBatch], [
                     'id_supplier' => $supplier[$namaSupplier]->id_supplier,
-                    'no_batch' => $noBatch,
                     'tgl_masuk' => Carbon::parse($tglMasuk)->addDays($geser),
                     'tgl_kedaluwarsa' => Carbon::parse($tglKedaluwarsa)->addDays($geser),
                     'harga_beli' => $hargaPokok,
