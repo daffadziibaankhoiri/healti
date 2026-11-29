@@ -955,6 +955,8 @@ tbody tr:hover { background: var(--surface-hover); }
 .medicine-panel .table-footer { margin-top: 14px; }
 
 @media (max-width: 600px) {
+  /* Dropdown periode turun ke baris sendiri di bawah judul, tidak menumpuk di sampingnya. */
+  .sales-panel .panel-header { flex-wrap: wrap; }
   .chart-head-controls { width: 100%; }
   .chart-picker { flex: 1; }
   .chart-picker select { width: 100%; min-width: 0; }
