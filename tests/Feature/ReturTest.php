@@ -60,6 +60,17 @@ class ReturTest extends TestCase
         $this->assertDatabaseCount('retur', 0);
     }
 
+    public function test_retur_gagal_validasi_membuka_lagi_modal_dengan_pesan_error(): void
+    {
+        $this->actingAs(User::factory()->apoteker()->create())
+            ->from(route('stock-opname.index', ['tab' => 'retur']))
+            ->followingRedirects()
+            ->post(route('retur.store'), ['id_batch' => $this->batch->getKey(), 'jumlah' => 21, 'alasan' => 'kedaluwarsa'])
+            ->assertSee('id="modal-ajukan-retur"', false)
+            ->assertSee('data-buka="true"', false)
+            ->assertSee('Jumlah retur tidak boleh melebihi stok batch (20 unit).');
+    }
+
     public function test_staff_tidak_bisa_mengajukan_retur(): void
     {
         $this->actingAs(User::factory()->create())->post(route('retur.store'), [
