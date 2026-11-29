@@ -48,4 +48,5 @@ dialog.modal::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
 /* Prototipe menampilkan jumlah sebagai teks; di Blade jumlah adalah input form yang ikut dikirim. */
 .qty .qty-input { width: 52px; border: 0; background: none; color: var(--fg-body); font-size: 12px; font-weight: 700; text-align: center; }
 .cart-summary .field { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; font-size: 12px; }
-.cart-summary .field input { min-height: 44px; padding: 0 12px; }
+.cart-summary .field input { min-height: 44px; padding: 0 12px; border: 1px solid var(--border-input); border-radius: 8px; background: var(--surface); color: var(--fg-strong); font-size: 14px; }
+.cart-summary .field input:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }

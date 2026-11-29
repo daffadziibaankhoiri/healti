@@ -152,7 +152,7 @@ if (kasirForm) {
         kasirForm.querySelector('[data-kasir-total]').textContent = rupiah(total);
         kasirForm.querySelector('[data-kasir-kembalian]').textContent = uang >= total ? rupiah(uang - total) : '-';
         kasirForm.querySelector('[data-kasir-kosong-keranjang]').hidden = keranjang.children.length > 0;
-        kasirForm.querySelector('[data-kasir-simpan]').disabled = keranjang.children.length === 0 || bayar.value === '' || uang < total;
+        kasirForm.querySelector('[data-kasir-simpan]').disabled = total === 0 || bayar.value === '' || uang < total;
     };
 
     const tambah = (tombol, jumlah = 1) => {
@@ -211,6 +211,10 @@ if (kasirForm) {
                 ada += tombol.hidden ? 0 : 1;
             });
             document.querySelector('[data-kasir-kosong]').hidden = ada > 0;
+        }
+        // Jumlah yang diketik melebihi stok dipotong ke stok, supaya total tidak menampilkan angka yang mustahil.
+        if (event.target.matches?.('[data-kasir-jumlah]') && Number(event.target.value) > Number(event.target.max)) {
+            event.target.value = event.target.max;
         }
         if (event.target.matches?.('[data-kasir-jumlah], [data-kasir-bayar]')) hitung();
     });
