@@ -78,4 +78,5 @@
             <p>© {{ date('Y') }} HealTI · Sistem Manajemen Apotek</p>
         </footer>
     </div>
+    @vite('resources/js/beranda.js')
 </x-layouts.guest>
