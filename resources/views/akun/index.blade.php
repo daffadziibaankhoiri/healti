@@ -57,16 +57,16 @@
                             <td>
                                 <div class="row-actions">
                                     @if ($akun->status === App\Enums\StatusAkun::Menunggu)
-                                        <button type="button" class="action-link" data-modal-open="modal-setujui-{{ $id }}"><x-icon name="user-check" /> Setujui</button>
-                                        <button type="button" class="action-link danger" data-modal-open="modal-tolak-{{ $id }}"><x-icon name="user-x" /> Tolak</button>
+                                        <button type="button" class="action-link" data-modal-open="modal-setujui-{{ $id }}" aria-label="Setujui akun {{ $akun->email }}"><x-icon name="user-check" /> Setujui</button>
+                                        <button type="button" class="action-link danger" data-modal-open="modal-tolak-{{ $id }}" aria-label="Tolak akun {{ $akun->email }}"><x-icon name="user-x" /> Tolak</button>
                                     @elseif ($diriSendiri || $akun->isOwner())
                                         <span class="cell-note">Tidak bisa diubah dari halaman ini</span>
                                     @else
-                                        <button type="button" class="action-link" data-modal-open="modal-peran-{{ $id }}"><x-icon name="shield-check" /> Ubah Peran</button>
-                                        <button type="button" @class(['action-link', 'danger' => $aktif]) data-modal-open="modal-status-{{ $id }}">
+                                        <button type="button" class="action-link" data-modal-open="modal-peran-{{ $id }}" aria-label="Ubah peran {{ $akun->email }}"><x-icon name="shield-check" /> Ubah Peran</button>
+                                        <button type="button" @class(['action-link', 'danger' => $aktif]) data-modal-open="modal-status-{{ $id }}" aria-label="{{ $aktif ? 'Nonaktifkan' : 'Aktifkan' }} akun {{ $akun->email }}">
                                             <x-icon :name="$aktif ? 'user-x' : 'user-check'" /> {{ $aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                         </button>
-                                        <button type="button" class="action-link" data-modal-open="modal-password-{{ $id }}"><x-icon name="key-round" /> Reset Password</button>
+                                        <button type="button" class="action-link" data-modal-open="modal-password-{{ $id }}" aria-label="Reset password {{ $akun->email }}"><x-icon name="key-round" /> Reset Password</button>
                                     @endif
                                 </div>
 

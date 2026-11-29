@@ -109,11 +109,11 @@
                                         @if ($nonaktif)
                                             <form method="POST" action="{{ route('obat.pulihkan', $id) }}">
                                                 @csrf @method('PATCH')
-                                                <button type="submit" class="action-link"><x-icon name="rotate-ccw" /> Aktifkan</button>
+                                                <button type="submit" class="action-link" aria-label="Aktifkan {{ $obat->nama_obat }}"><x-icon name="rotate-ccw" /> Aktifkan</button>
                                             </form>
                                         @else
-                                            <a class="action-link" href="{{ route('obat.edit', $id) }}"><x-icon name="pencil" /> Ubah</a>
-                                            <button type="button" class="action-link danger" data-modal-open="modal-nonaktif-obat-{{ $id }}"><x-icon name="trash-2" /> Nonaktifkan</button>
+                                            <a class="action-link" href="{{ route('obat.edit', $id) }}" aria-label="Ubah {{ $obat->nama_obat }}"><x-icon name="pencil" /> Ubah</a>
+                                            <button type="button" class="action-link danger" data-modal-open="modal-nonaktif-obat-{{ $id }}" aria-label="Nonaktifkan {{ $obat->nama_obat }}"><x-icon name="trash-2" /> Nonaktifkan</button>
                                         @endif
                                     </div>
 

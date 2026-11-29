@@ -54,7 +54,7 @@
                                 @else
                                     <form method="POST" action="{{ route('notifikasi.baca', $notifikasi) }}">
                                         @csrf @method('PATCH')
-                                        <button type="submit" class="action-link"><x-icon name="check" /> Tandai dibaca</button>
+                                        <button type="submit" class="action-link" aria-label="Tandai dibaca: {{ $notifikasi->batch->obat?->nama_obat }} batch {{ $notifikasi->batch->no_batch }}"><x-icon name="check" /> Tandai dibaca</button>
                                     </form>
                                 @endif
                             </td>

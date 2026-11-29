@@ -50,10 +50,10 @@
                             <td>{{ $rupiah($supplier->nilai_pembelian) }}</td>
                             <td>
                                 <div class="row-actions">
-                                    <a class="action-link" href="{{ route('supplier.show', $supplier) }}"><x-icon name="file-text" /> Detail</a>
+                                    <a class="action-link" href="{{ route('supplier.show', $supplier) }}" aria-label="Detail supplier {{ $supplier->nama }}"><x-icon name="file-text" /> Detail</a>
                                     @if ($bolehKelola)
-                                        <button type="button" class="action-link" data-modal-open="modal-ubah-supplier-{{ $id }}"><x-icon name="pencil" /> Ubah</button>
-                                        <button type="button" class="action-link danger" data-modal-open="modal-hapus-supplier-{{ $id }}"><x-icon name="trash-2" /> Hapus</button>
+                                        <button type="button" class="action-link" data-modal-open="modal-ubah-supplier-{{ $id }}" aria-label="Ubah supplier {{ $supplier->nama }}"><x-icon name="pencil" /> Ubah</button>
+                                        <button type="button" class="action-link danger" data-modal-open="modal-hapus-supplier-{{ $id }}" aria-label="Hapus supplier {{ $supplier->nama }}"><x-icon name="trash-2" /> Hapus</button>
                                     @endif
                                 </div>
 

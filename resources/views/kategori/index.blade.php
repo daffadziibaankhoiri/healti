@@ -45,8 +45,8 @@
                             @if ($bolehKelola)
                                 <td>
                                     <div class="row-actions">
-                                        <button type="button" class="action-link" data-modal-open="modal-ubah-kategori-{{ $id }}"><x-icon name="pencil" /> Ubah</button>
-                                        <button type="button" class="action-link danger" data-modal-open="modal-hapus-kategori-{{ $id }}"><x-icon name="trash-2" /> Hapus</button>
+                                        <button type="button" class="action-link" data-modal-open="modal-ubah-kategori-{{ $id }}" aria-label="Ubah kategori {{ $kategori->nama_kategori }}"><x-icon name="pencil" /> Ubah</button>
+                                        <button type="button" class="action-link danger" data-modal-open="modal-hapus-kategori-{{ $id }}" aria-label="Hapus kategori {{ $kategori->nama_kategori }}"><x-icon name="trash-2" /> Hapus</button>
                                     </div>
 
                                     @include('kategori._form', [
