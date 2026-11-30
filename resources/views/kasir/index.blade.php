@@ -5,7 +5,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Kasir / Transaksi</h1>
             <p class="subtitle">Batch dipilih otomatis dengan aturan FEFO: yang terdekat kedaluwarsanya dan belum kedaluwarsa.</p>
         </div>
@@ -58,7 +58,7 @@
                         <x-icon :name="$fefo ? 'plus' : 'alert-triangle'" />
                     </button>
                 @endforeach
-                <p class="kasir-kosong" @if ($daftarObat->isNotEmpty()) hidden @endif data-kasir-kosong>Tidak ada obat yang cocok.</p>
+                <p class="kasir-kosong" @if ($daftarObat->isNotEmpty()) hidden @endif data-kasir-kosong>Tidak ada obat yang cocok. Coba nama lain atau periksa ejaan SKU.</p>
             </div>
         </section>
 

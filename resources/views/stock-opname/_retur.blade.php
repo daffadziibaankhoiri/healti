@@ -85,7 +85,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td class="obat-kosong" colspan="10">Belum ada retur yang diajukan.</td>
+                        <td class="obat-kosong" colspan="10">Belum ada retur. Klik Ajukan Retur untuk mengembalikan batch ke supplier.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -104,7 +104,7 @@
                     <option value="">-- Pilih batch --</option>
                     @foreach ($pilihanBatch as $batch)
                         <option value="{{ $batch->id_batch }}" data-supplier="{{ $batch->supplier->nama }}" @selected($batchLama?->id_batch === $batch->id_batch)>
-                            {{ $batch->status_fefo === App\Models\Batch::FEFO_KEDALUWARSA ? '[Kedaluwarsa] ' : '' }}{{ $batch->obat->nama_obat }} — {{ $batch->no_batch }} — stok {{ $batch->stok }}
+                            {{ $batch->status_fefo === App\Models\Batch::FEFO_KEDALUWARSA ? '[Kedaluwarsa] ' : '' }}{{ $batch->obat->nama_obat }} · {{ $batch->no_batch }} · stok {{ $batch->stok }}
                         </option>
                     @endforeach
                 </select></label>

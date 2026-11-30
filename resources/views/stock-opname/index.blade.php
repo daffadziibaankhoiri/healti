@@ -1,7 +1,7 @@
 <x-layouts.app title="Stock Opname">
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Stock Opname</h1>
             <p class="subtitle">Cocokkan stok sistem dengan stok fisik, lalu ajukan retur obat kedaluwarsa ke supplier.</p>
         </div>

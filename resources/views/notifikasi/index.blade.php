@@ -6,7 +6,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Notifikasi</h1>
             <p class="subtitle">Total {{ $daftarNotifikasi->total() }} notifikasi kedaluwarsa.</p>
         </div>
@@ -60,7 +60,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="5">Tidak ada notifikasi.</td></tr>
+                        <tr><td class="obat-kosong" colspan="5">Tidak ada notifikasi. Peringatan kedaluwarsa dan stok menipis akan muncul di sini.</td></tr>
                     @endforelse
                 </tbody>
             </table>

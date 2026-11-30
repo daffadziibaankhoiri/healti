@@ -1,18 +1,21 @@
 @php
-    $fitur = [
-        ['trending-up', 'Ringkasan Real-time', 'Penjualan, stok, dan obat mendekati kedaluwarsa diperbarui setiap hari.'],
-        ['boxes', 'Manajemen Obat', 'Lacak stok per batch, tanggal masuk, dan status FEFO tiap obat.'],
-        ['receipt', 'Kasir FEFO', 'Batch terdekat yang belum kedaluwarsa dipilih otomatis saat transaksi.'],
-        ['clipboard-list', 'Stock Opname', 'Cocokkan stok sistem dengan stok fisik dan ajukan adjustment.'],
-        ['file-text', 'Laporan Penjualan', 'Analisis performa penjualan per periode, lengkap dengan pertumbuhan.'],
-        ['shield-check', 'Akses Berbasis Role', 'Owner, Apoteker, dan Staff dengan hak akses yang berbeda.'],
+    // Dua fitur ini yang membedakan HealTI (stok per batch + FEFO), jadi tampil lebih besar dari sisanya.
+    $fiturUtama = [
+        ['boxes', 'Stok per batch', 'Setiap obat dicatat per batch lengkap dengan tanggal masuk dan tanggal kedaluwarsa, jadi stok yang hampir habis masa pakainya terlihat sebelum terlambat.'],
+        ['receipt', 'Kasir FEFO', 'Saat transaksi, kasir otomatis mengambil batch yang paling dekat kedaluwarsa. Batch yang sudah lewat tanggal tidak bisa dijual.'],
+    ];
+    $fiturLain = [
+        ['trending-up', 'Ringkasan dashboard', 'Penjualan, stok menipis, dan obat mendekati kedaluwarsa dalam satu layar.'],
+        ['clipboard-list', 'Stock opname', 'Cocokkan stok sistem dengan stok fisik, lalu catat selisihnya.'],
+        ['file-text', 'Laporan penjualan', 'Rekap per periode yang bisa diekspor.'],
+        ['shield-check', 'Hak akses per peran', 'Owner, Apoteker, dan Staff melihat menu yang berbeda.'],
     ];
 @endphp
 
 <x-layouts.guest title="Beranda">
     <div class="landing-page">
         <header class="landing-topbar">
-            <a href="{{ route('beranda') }}" class="landing-logo-link" aria-label="HealTI — beranda">
+            <a href="{{ route('beranda') }}" class="landing-logo-link" aria-label="Beranda HealTI">
                 <span class="brand-logo brand-logo-mark">
                     <span class="brand-logo-mark"><img src="/healti-logo.webp" alt="" width="24" height="24"></span>
                 </span>
@@ -28,47 +31,57 @@
         <main class="landing-main">
             <section class="landing-hero">
                 <div class="landing-hero-copy">
-                    <p class="landing-badge"><x-icon name="shield-check" /> Sistem manajemen apotek terpadu</p>
                     <h1>Kelola apotek <span>lebih rapi</span>,<br>jualan lebih cepat.</h1>
-                    <p class="landing-lead">Pantau stok obat, proses transaksi kasir, cocokkan stok opname, dan pantau laporan penjualan — semuanya dalam satu aplikasi.</p>
+                    <p class="landing-lead">HealTI mencatat stok obat per batch, memproses transaksi kasir, mencocokkan stok opname, dan menyusun laporan penjualan dalam satu aplikasi.</p>
                     <div class="landing-actions">
                         <a class="landing-primary" href="{{ route('login') }}"><x-icon name="log-in" /> Masuk ke Aplikasi</a>
-                        <a class="landing-secondary" href="{{ route('register') }}">Daftar Akun Baru <x-icon name="arrow-right" /></a>
+                        <a class="landing-secondary" href="{{ route('register') }}">Daftar Akun Baru</a>
                     </div>
                     <ul class="landing-trust">
-                        <li><x-icon name="lock" /> Akses per role</li>
+                        <li><x-icon name="lock" /> Akses per peran</li>
                         <li><x-icon name="shield-check" /> Batch &amp; FEFO terlacak</li>
                         <li><x-icon name="file-text" /> Laporan siap cetak</li>
                     </ul>
                 </div>
                 <div class="landing-hero-media">
                     <div class="landing-photo">
-                        <img src="/pharmacy-hero.jpg" alt="Interior apotek HealTI dengan rak-rak obat tertata dan meja layanan" width="735" height="490">
+                        <img src="/pharmacy-hero.jpg" alt="Interior apotek dengan rak-rak obat tertata dan meja layanan" width="735" height="490" fetchpriority="high">
                     </div>
                 </div>
             </section>
 
             <section class="landing-features-section" id="fitur" aria-labelledby="fitur-judul">
-                <h2 id="fitur-judul">Semua yang dibutuhkan apotek dalam satu tempat</h2>
-                <p class="landing-features-sub">Dirancang untuk Owner, Apoteker, dan Staff.</p>
+                <h2 id="fitur-judul">Dibangun di sekitar tanggal kedaluwarsa</h2>
+                <p class="landing-features-sub">Obat yang paling dekat kedaluwarsa keluar lebih dulu, dan yang sudah lewat tidak ikut terjual.</p>
                 <div class="landing-features">
-                    @foreach ($fitur as [$ikon, $judul, $teks])
+                    @foreach ($fiturUtama as [$ikon, $judul, $teks])
                         <article class="landing-feature">
                             <span class="landing-feature-icon"><x-icon :name="$ikon" /></span>
-                            <strong>{{ $judul }}</strong>
-                            <span>{{ $teks }}</span>
+                            <h3>{{ $judul }}</h3>
+                            <p>{{ $teks }}</p>
                         </article>
                     @endforeach
                 </div>
+                <ul class="landing-features-lain">
+                    @foreach ($fiturLain as [$ikon, $judul, $teks])
+                        <li>
+                            <x-icon :name="$ikon" />
+                            <div>
+                                <h3>{{ $judul }}</h3>
+                                <p>{{ $teks }}</p>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
             </section>
 
-            <section class="landing-cta">
+            <section class="landing-cta" aria-labelledby="cta-judul">
                 <div>
-                    <h2>Siap mulai kelola apotek lebih rapi?</h2>
-                    <p>Masuk dengan akun Anda atau daftar akun baru dan tunggu persetujuan Owner.</p>
+                    <h2 id="cta-judul">Sudah terdaftar sebagai staf apotek?</h2>
+                    <p>Masuk dengan akun Anda. Akun baru bisa dipakai setelah disetujui Owner.</p>
                 </div>
                 <div class="landing-actions">
-                    <a class="landing-primary" href="{{ route('login') }}">Masuk Sekarang</a>
+                    <a class="landing-primary" href="{{ route('login') }}">Masuk ke Aplikasi</a>
                     <a class="landing-cta-ghost" href="{{ route('register') }}">Daftar Akun Baru</a>
                 </div>
             </section>

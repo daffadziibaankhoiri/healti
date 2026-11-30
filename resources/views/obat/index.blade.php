@@ -13,7 +13,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Manajemen Obat</h1>
             <p class="subtitle">Pantau stok per batch, tanggal kedaluwarsa, dan status FEFO setiap obat.</p>
         </div>
@@ -138,7 +138,7 @@
                             <td colspan="{{ $jumlahKolom }}">
                                 <div class="batch-detail">
                                     <p class="batch-detail-judul">
-                                        Detail batch — <strong>{{ $obat->nama_obat }}</strong> ({{ $obat->sku }}) · {{ $obat->batch->count() }} batch
+                                        Detail batch: <strong>{{ $obat->nama_obat }}</strong> ({{ $obat->sku }}) · {{ $obat->batch->count() }} batch
                                     </p>
                                     <table>
                                         <thead>
@@ -172,7 +172,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="{{ $jumlahKolom }}">Tidak ada obat yang cocok dengan filter.</td></tr>
+                        <tr><td class="obat-kosong" colspan="{{ $jumlahKolom }}">Tidak ada obat yang cocok dengan filter ini. <a class="link-button" href="{{ route('obat.index') }}">Reset filter</a></td></tr>
                     @endforelse
                 </tbody>
             </table>

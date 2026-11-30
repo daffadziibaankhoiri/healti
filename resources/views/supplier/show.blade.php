@@ -1,7 +1,7 @@
 <x-layouts.app title="Riwayat Restock">
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN SUPPLIER</p>
+            <p class="eyebrow">Manajemen supplier</p>
             <h1>Riwayat Restock</h1>
             <p class="subtitle">{{ $supplier->nama }} &middot; {{ $supplier->kontak }}{{ $supplier->alamat ? ' · '.$supplier->alamat : '' }}</p>
         </div>
@@ -32,7 +32,7 @@
                             <td>{{ $pembelian->pengguna?->nama ?? '-' }}</td>
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="6">Belum ada pembelian dari supplier ini.</td></tr>
+                        <tr><td class="obat-kosong" colspan="6">Belum ada pembelian dari supplier ini. Pembelian tercatat saat barang masuk dari supplier ini diterima.</td></tr>
                     @endforelse
                 </tbody>
             </table>

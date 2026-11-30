@@ -5,7 +5,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Pengaturan</h1>
             <p class="subtitle">Atur pengingat batch obat yang mendekati tanggal kedaluwarsa.</p>
         </div>

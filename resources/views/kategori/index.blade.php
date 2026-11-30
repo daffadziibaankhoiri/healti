@@ -7,7 +7,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Kategori Obat</h1>
             <p class="subtitle">Kelola kategori dan jenis obat untuk inventaris apotek.</p>
         </div>
@@ -71,7 +71,7 @@
                             @endif
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="{{ $bolehKelola ? 4 : 3 }}">Belum ada kategori.</td></tr>
+                        <tr><td class="obat-kosong" colspan="{{ $bolehKelola ? 4 : 3 }}">Belum ada kategori. Tambahkan kategori agar obat bisa dikelompokkan.</td></tr>
                     @endforelse
                 </tbody>
             </table>

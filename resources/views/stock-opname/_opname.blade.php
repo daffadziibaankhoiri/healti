@@ -82,7 +82,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td class="obat-kosong" colspan="8">Belum ada batch berstok untuk diperiksa.</td>
+                            <td class="obat-kosong" colspan="8">Belum ada batch berstok untuk diperiksa. Catat barang masuk di halaman Obat terlebih dahulu.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -155,7 +155,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td class="obat-kosong" colspan="5">Belum ada opname yang difinalisasi.</td>
+                        <td class="obat-kosong" colspan="5">Belum ada opname yang difinalisasi. Riwayat muncul setelah opname di atas disimpan.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -8,7 +8,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Laporan Penjualan</h1>
             <p class="subtitle">Analisis performa penjualan berdasarkan rentang tanggal.</p>
         </div>

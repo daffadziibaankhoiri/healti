@@ -12,7 +12,7 @@
     <form method="POST" action="{{ route('register') }}" novalidate>
         @csrf
         @foreach ([
-            ['register-name', 'nama', 'Nama lengkap', 'text', 'name', 'Contoh: Andi Wijaya'],
+            ['register-name', 'nama', 'Nama lengkap', 'text', 'name', 'Nama lengkap Anda'],
             ['register-email', 'email', 'Email', 'email', 'email', 'contoh@healti.id'],
         ] as [$id, $field, $label, $type, $autocomplete, $placeholder])
             <div class="auth-field">

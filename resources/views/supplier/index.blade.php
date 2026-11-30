@@ -8,7 +8,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN APOTEK</p>
+            <p class="eyebrow">Manajemen apotek</p>
             <h1>Manajemen Supplier</h1>
             <p class="subtitle">Kelola data pemasok dan pantau riwayat pembelian obat.</p>
         </div>
@@ -113,7 +113,7 @@
                             <td>{{ $rupiah($pembelian->total) }}</td>
                         </tr>
                     @empty
-                        <tr><td class="obat-kosong" colspan="4">Belum ada transaksi restock.</td></tr>
+                        <tr><td class="obat-kosong" colspan="4">Belum ada transaksi restock. Riwayat muncul setelah barang masuk dicatat di halaman Obat.</td></tr>
                     @endforelse
                 </tbody>
             </table>

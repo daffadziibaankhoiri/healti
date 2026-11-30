@@ -35,7 +35,7 @@
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">{{ mb_strtoupper(today()->translatedFormat('l, j F Y')) }}</p>
+            <p class="eyebrow">{{ today()->translatedFormat('l, j F Y') }}</p>
             <h1>Halo, {{ auth()->user()->nama }}</h1>
             <p class="subtitle">Berikut ringkasan kondisi apotek Anda hari ini.</p>
         </div>

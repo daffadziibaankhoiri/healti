@@ -37,7 +37,7 @@
         </div>
         <button type="button" class="mobile-close" data-sidebar-close aria-label="Tutup menu"><x-icon name="x" width="20" /></button>
 
-        <div class="side-label">MENU UTAMA</div>
+        <div class="side-label">Menu utama</div>
         <nav class="nav-list" aria-label="Navigasi utama">
             @foreach ($menu as $item)
                 {{-- Nama hak sama dengan awalan nama route (lihat routes/web.php). --}}
@@ -50,7 +50,7 @@
             @endforeach
         </nav>
 
-        <div class="side-label side-label-bottom">AKUN</div>
+        <div class="side-label side-label-bottom">Akun</div>
         <div class="profile-menu">
             <button type="button" class="user-card" data-toggle="profile-popover" aria-expanded="false" aria-haspopup="menu" aria-label="Buka menu profil pengguna">
                 <div class="avatar">{{ $initials }}</div>

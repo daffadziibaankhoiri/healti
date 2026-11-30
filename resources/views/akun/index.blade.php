@@ -1,7 +1,7 @@
 <x-layouts.app title="Kelola Akun">
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN PENGGUNA</p>
+            <p class="eyebrow">Manajemen pengguna</p>
             <h1>Kelola Akun</h1>
             <p class="subtitle">Tambah, setujui, dan nonaktifkan akun tim apotek.</p>
         </div>
@@ -145,7 +145,7 @@
         <form method="POST" action="{{ route('akun.store') }}" class="modal-form">
             @csrf
             <label class="field"><span>Nama lengkap</span>
-                <input name="nama" value="{{ old('nama') }}" placeholder="Contoh: Ratna Kumala" required></label>
+                <input name="nama" value="{{ old('nama') }}" placeholder="Nama lengkap pengguna" required></label>
             <label class="field"><span>Email</span>
                 <input type="email" name="email" value="{{ old('email') }}" placeholder="contoh@healti.id" required></label>
             <label class="field"><span>Peran akun</span>

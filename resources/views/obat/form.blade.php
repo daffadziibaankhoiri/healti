@@ -6,7 +6,7 @@
 <x-layouts.app :title="$judul">
     <section class="page-heading">
         <div>
-            <p class="eyebrow">MANAJEMEN OBAT</p>
+            <p class="eyebrow">Manajemen obat</p>
             <h1>{{ $judul }}</h1>
             <p class="subtitle">{{ $ubah ? $obat->nama_obat.' · '.$obat->sku : 'Stok obat bertambah lewat barang masuk per batch.' }}</p>
         </div>

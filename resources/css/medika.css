@@ -54,7 +54,7 @@
   --primary-border-hover: light-dark(#a9c9f2, #4a6ea8);
   --primary-border-focus: light-dark(#82afe9, #6d9ad9);
   --info-bg:           light-dark(#eef6ff, #172a44);
-  --gradient-mid:      light-dark(#2c8fc9, #3f8fb8);
+  --gradient-mid:      light-dark(#1b78ab, #3f8fb8); /* light: teks putih tetap >= 4.5:1 di tengah gradien */
 
   /* --- Semantik: sukses ------------------------------------------------ */
   --success:           light-dark(#1f7a58, #4ade9b);
@@ -233,7 +233,7 @@ button { cursor: pointer; }
 .auth-shell { width: min(1000px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--border-card); border-radius: 18px; overflow: hidden; box-shadow: 0 22px 60px var(--shadow-md); }
 
 /* --- Panel kiri: identitas + gradient biru-hijau ----------------------- */
-.auth-aside { position: relative; padding: 44px 40px; color: #fff; background: linear-gradient(155deg, var(--primary) 0%, var(--gradient-mid) 45%, var(--success) 100%); display: flex; flex-direction: column; }
+.auth-aside { position: relative; padding: 44px 40px; color: var(--on-primary); background: linear-gradient(155deg, var(--primary) 0%, var(--gradient-mid) 45%, var(--success) 100%); display: flex; flex-direction: column; }
 .auth-brand { display: flex; align-items: center; gap: 11px; }
 .auth-brand-mark { width: 38px; height: 38px; border-radius: 11px; background: #ffffffe6; color: var(--primary); display: grid; place-items: center; box-shadow: 0 6px 16px var(--shadow-primary); }
 .auth-brand-mark svg { width: 20px; height: 20px; stroke-width: 2.4; }
@@ -242,7 +242,7 @@ button { cursor: pointer; }
 .auth-aside h1 { margin: 40px 0 0; font-size: 27px; line-height: 1.25; letter-spacing: -.7px; }
 .auth-aside > p { margin: 14px 0 0; font-size: 13px; line-height: 1.65; color: var(--info-bg); }
 .auth-points { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
-.auth-points li { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #ffffff; }
+.auth-points li { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: inherit; }
 .auth-points svg { width: 17px; height: 17px; flex: none; padding: 3px; border-radius: 50%; background: #ffffff26; stroke-width: 2.6; }
 .auth-aside-foot { margin-top: auto; padding-top: 32px; font-size: 11px; color: var(--info-bg); }
 
@@ -371,7 +371,7 @@ button { cursor: pointer; }
 .access-denied-meta svg { width: 17px; height: 17px; flex: none; color: var(--primary-link); }
 .access-denied-card .landing-primary { margin-top: 24px; }
 .app-shell-loading { margin-left: 0; }/* ==========================================================================
-   HALAMAN /obat ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â tabel obat + detail batch
+   HALAMAN /obat: tabel obat + detail batch
    ========================================================================== */
 .obat-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); }
 .obat-toolbar .search-box { flex: 1 1 260px; width: auto; min-width: 200px; }
@@ -417,7 +417,7 @@ button { cursor: pointer; }
 .batch-detail thead th { background: var(--primary-bg); color: var(--primary-active); font-size: 10px; font-weight: 700; text-align: left; text-transform: uppercase; letter-spacing: .6px; padding: 10px 14px; border-bottom: 1px solid var(--primary-border); white-space: nowrap; }
 .batch-detail tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); font-size: 12px; color: var(--fg-body); }
 .batch-detail tbody tr:last-child td { border-bottom: 0; }/* ==========================================================================
-   HALAMAN /kasir ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FEFO batch + pemblokiran obat kedaluwarsa
+   HALAMAN /kasir: FEFO batch + pemblokiran obat kedaluwarsa
    ========================================================================== */
 
 /* Alert merah "Transaksi ditolak". */
@@ -570,7 +570,7 @@ button { cursor: pointer; }
   .tabs { flex-wrap: wrap; }
 }
 /* ==========================================================================
-   IMPROVEMENT PASS Ã¢â‚¬â€ TIPOGRAFI, TARGET SENTUH, FOCUS, KONTRAS
+   IMPROVEMENT PASS: TIPOGRAFI, TARGET SENTUH, FOCUS, KONTRAS
    Ditambahkan di akhir file; menimpa nilai yang terlalu kecil/gelap di atas.
 
    Problems yang diperbaiki:
@@ -596,11 +596,12 @@ td { font-size: 13px; color: var(--fg-body); padding: 13px 12px; line-height: 1.
 td strong { font-weight: 600; }
 
 /* Label & teks sekunder yang sebelumnya 8-11px. */
-.eyebrow { font-size: 11px; letter-spacing: 1.3px; }
+/* Label konteks ditulis kalimat biasa: huruf kapital + tracking lebar hanya menambah kesan "template". */
+.eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: 0; }
 .subtitle { font-size: 14px; color: var(--fg-muted); line-height: 1.55; }
 .panel-header p { font-size: 12.5px; color: var(--fg-muted); line-height: 1.5; }
 .panel-note { font-size: 12.5px; color: var(--fg-muted); }
-.side-label { font-size: 11px; letter-spacing: 1.3px; color: var(--fg-muted); }
+.side-label { font-size: 12px; letter-spacing: 0; color: var(--fg-muted); }
 .breadcrumbs { font-size: 13px; color: var(--fg-muted); }
 .breadcrumbs b { font-size: 13px; color: var(--fg-heading); }
 .brand span { font-size: 10px; letter-spacing: 1.4px; }
@@ -751,12 +752,10 @@ tbody tr:hover { background: var(--surface-hover); }
 /* --- Landing: hero ------------------------------------------------------- */
 .landing-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 64px); align-items: center; padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 64px); max-width: 1280px; margin: 0 auto; }
 .landing-hero-copy { min-width: 0; }
-.landing-badge { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 18px; padding: 7px 14px; border-radius: 999px; background: var(--success-bg); color: var(--success); font-size: 12px; font-weight: 700; }
-.landing-badge svg { width: 15px; height: 15px; }
 .landing-hero h1 { margin: 0; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.16; letter-spacing: -1.4px; color: var(--fg-strong); }
 .landing-hero h1 span { color: var(--primary-link); }
 .landing-lead { margin: 20px 0 0; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.65; color: var(--fg-muted); max-width: 52ch; }
-.landing-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.landing-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; }
 .landing-primary, .landing-secondary, .landing-cta-ghost { min-height: 50px; padding: 13px 26px; border-radius: 10px; font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 .landing-primary { border: 0; background: var(--primary); color: var(--on-primary); box-shadow: 0 8px 20px var(--shadow-primary); }
 .landing-primary:hover { background: var(--primary-hover); }
@@ -773,35 +772,34 @@ tbody tr:hover { background: var(--surface-hover); }
 .landing-photo { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 26px 60px var(--shadow-md); border: 1px solid var(--border-card); background: var(--surface); }
 .landing-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 
-.landing-stat-card { position: absolute; display: flex; flex-direction: column; gap: 2px; padding: 13px 17px; border-radius: 13px; background: var(--surface); box-shadow: 0 16px 38px var(--shadow-md); border: 1px solid var(--border-card); }
-.landing-stat-card strong { font-size: 21px; letter-spacing: -.5px; color: var(--fg-heading); }
-.landing-stat-card span { font-size: 11.5px; color: var(--fg-muted); }
-.landing-stat-1 { top: -18px; left: -14px; }
-.landing-stat-2 { bottom: -18px; right: -10px; flex-direction: row; align-items: center; gap: 8px; }
-.landing-stat-2 strong { font-size: 17px; }
-.landing-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); flex: none; }
-
 /* --- Landing: fitur ------------------------------------------------------ */
 .landing-features-section { padding: clamp(48px, 6vw, 84px) clamp(20px, 5vw, 64px); background: var(--surface); border-top: 1px solid var(--border-card); }
 .landing-features-section > h2 { margin: 0; text-align: center; font-size: clamp(23px, 2.6vw, 32px); letter-spacing: -.7px; color: var(--fg-strong); }
 .landing-features-sub { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--fg-muted); }
-.landing-features { margin-top: 42px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1200px; margin-left: auto; margin-right: auto; }
-.landing-feature { padding: 24px; border: 1px solid var(--border-card); border-radius: 14px; background: var(--surface-2); transition: border-color .15s, box-shadow .15s, transform .15s; }
-.landing-feature:hover { border-color: var(--primary-border-hover); box-shadow: 0 12px 30px var(--shadow-md); transform: translateY(-2px); }
-.landing-feature-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--primary-bg); color: var(--primary-link); margin-bottom: 14px; }
-.landing-feature-icon svg { width: 21px; height: 21px; }
-.landing-feature strong { display: block; font-size: 15px; color: var(--fg-heading); }
-.landing-feature > span:last-child { display: block; margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--fg-muted); }
+/* Dua fitur inti (batch + FEFO) jadi kartu besar; empat fitur pendukung jadi daftar ringkas
+   tanpa kartu, supaya hierarkinya terbaca. Kartu tidak bisa diklik, jadi tidak ada efek hover. */
+.landing-features { margin-top: 42px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+.landing-feature { padding: 28px; border: 1px solid var(--border-card); border-top: 3px solid var(--success); border-radius: 14px; background: var(--surface-2); }
+.landing-feature-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--primary-bg); color: var(--primary-link); margin-bottom: 16px; }
+.landing-feature-icon svg { width: 22px; height: 22px; }
+.landing-feature h3 { margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -.3px; color: var(--fg-heading); }
+.landing-feature p { margin: 10px 0 0; font-size: 14px; line-height: 1.65; color: var(--fg-body); }
+.landing-features-lain { list-style: none; margin: 34px auto 0; padding: 0; max-width: 1100px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.landing-features-lain li { display: flex; gap: 12px; align-items: flex-start; }
+.landing-features-lain svg { width: 19px; height: 19px; flex: none; margin-top: 2px; color: var(--primary-link); }
+.landing-features-lain h3 { margin: 0; font-weight: 700; font-size: 14px; color: var(--fg-heading); }
+.landing-features-lain p { margin: 5px 0 0; font-size: 13px; line-height: 1.55; color: var(--fg-muted); }
 
 /* --- Landing: CTA penutup ------------------------------------------------ */
-.landing-cta { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding: clamp(38px, 5vw, 60px) clamp(20px, 5vw, 64px); background: linear-gradient(135deg, var(--primary) 0%, var(--gradient-mid) 55%, var(--success) 100%); color: #fff; }
+.landing-cta { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding: clamp(38px, 5vw, 60px) clamp(20px, 5vw, 64px); background: linear-gradient(135deg, var(--primary) 0%, var(--gradient-mid) 55%, var(--success) 100%); color: var(--on-primary); }
 .landing-cta h2 { margin: 0; font-size: clamp(21px, 2.4vw, 28px); letter-spacing: -.5px; }
-.landing-cta p { margin: 10px 0 0; font-size: 14.5px; color: var(--info-bg); }
+.landing-cta p { margin: 10px 0 0; font-size: 14.5px; color: inherit; }
 .landing-cta .landing-actions { margin: 0; }
 .landing-cta .landing-primary { background: var(--surface); color: var(--primary-hover); box-shadow: 0 8px 20px var(--shadow-lg); }
 .landing-cta .landing-primary:hover { background: var(--surface-hover-2); }
-.landing-cta-ghost { border: 1px solid #ffffffb3; background: #ffffff1f; color: #fff; }
-.landing-cta-ghost:hover { background: #ffffff33; }
+/* Gradien terang di dark mode, jadi teks ikut --on-primary (gelap) lewat currentColor. */
+.landing-cta-ghost { border: 1px solid currentColor; background: transparent; color: inherit; }
+.landing-cta-ghost:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 
 /* --- Footer -------------------------------------------------------------- */
 .landing-footer { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; padding: 26px 20px; background: var(--surface); border-top: 1px solid var(--border-card); }
@@ -813,15 +811,14 @@ tbody tr:hover { background: var(--surface-hover); }
   .landing-hero-media { order: -1; }
   .landing-stat-1 { left: 0; }
   .landing-stat-2 { right: 0; }
-  .landing-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing-features-lain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .landing-nav a:first-child { display: none; }
-  .landing-features { grid-template-columns: 1fr; }
+  .landing-features, .landing-features-lain { grid-template-columns: 1fr; }
   .landing-actions { flex-direction: column; }
   .landing-primary, .landing-secondary, .landing-cta-ghost { justify-content: center; }
-  .landing-cta { flex-direction: column; align-items: flex-start; }
-  .landing-stat-card { display: none; }
+  .landing-cta { flex-direction: column; align-items: stretch; }
   .landing-photo img { aspect-ratio: 16 / 10; }
 }
 /* --- Logo (varian lambang saja: proporsi mengikuti posisi lambang di file) --- */
@@ -1314,3 +1311,53 @@ a.pagination-button { display: inline-grid; place-items: center; text-decoration
 .barang-masuk-baris [data-hapus-baris] { align-self: flex-end; }
 .barang-masuk-tambah { align-self: flex-start; }
 @media (max-width: 600px) { .modal-lebar .form-grid { grid-template-columns: 1fr; } }
+
+/* Arahan pemilik: kartu selalu punya outline + bayangan tipis, dan garis grid di tabel
+   serta grafik dashboard dipertahankan. Bayangan statis (tidak berubah saat hover) karena
+   kartu-kartu ini sebagian besar bukan tautan. */
+:root {
+  /* Di light mode --border-card (#e7ebf2) hampir sama dengan latar (#f6f8fb), jadi kartu butuh token sendiri yang lebih tegas. Dark mode tetap. */
+  --card-border:   light-dark(#d3dbe6, #263147);
+  --card-shadow-1: light-dark(#17243b14, #0000003d);
+  --card-shadow-2: light-dark(#17243b1a, #00000033);
+}
+.panel, .stat-card, .landing-feature { border: 1px solid var(--card-border); box-shadow: 0 1px 2px var(--card-shadow-1), 0 4px 14px var(--card-shadow-2); }
+.stat-card-link:hover { border-color: var(--primary-border-hover); box-shadow: 0 1px 2px var(--card-shadow-1), 0 8px 22px var(--card-shadow-2); }
+
+/* Ikon cari selalu di tengah vertikal, berapa pun tinggi input-nya (dulu top tetap 9px untuk input 32px). */
+.search-box svg, .search-box.wide svg, .obat-toolbar .search-box svg { top: 50%; transform: translateY(-50%); pointer-events: none; }
+/* 265px memotong placeholder pencarian supplier; di layar kecil tetap mengikuti lebar toolbar. */
+.table-toolbar .search-box { width: min(380px, 100%); }
+/* Kotak cari diberi bayangan tipis yang sama dengan kartu supaya terbaca sebagai kontrol utama di toolbar. */
+:root {
+  /* Light mode lebih pekat atas permintaan pemilik; dark mode tetap sama dengan bayangan kartu. */
+  --search-shadow-1: light-dark(#17243b2e, #0000003d);
+  --search-shadow-2: light-dark(#17243b33, #00000033);
+}
+.search-box input { box-shadow: 0 1px 3px var(--search-shadow-1), 0 4px 12px var(--search-shadow-2); }
+.search-box input:focus { box-shadow: 0 0 0 3px var(--ring-primary), 0 4px 12px var(--search-shadow-2); }
+
+/* Arahan pemilik: semua tombol berbingkai dan dropdown diberi bayangan di light mode.
+   Di dark mode warnanya transparent, jadi tampilan dark tidak berubah. Tombol teks/ikon polos
+   (link-button, action-link, table-action, nav-item) sengaja tidak diberi bayangan. */
+:root {
+  --control-shadow-1: light-dark(#17243b2e, transparent); /* sama dengan --search-shadow-1 */
+  --control-shadow-2: light-dark(#17243b33, transparent); /* sama dengan --search-shadow-2 */
+}
+:is(.outline-button, .filter-button, .select-button, .chart-tool, .pagination-button, .theme-toggle,
+    .chip, .pilihan, .expand-button, .cart-remove, .kasir-alert-tutup, .landing-secondary,
+    .landing-cta-ghost, select:not([multiple]):not([size])):not(:disabled) {
+  box-shadow: 0 1px 3px var(--control-shadow-1), 0 4px 12px var(--control-shadow-2);
+}
+/* Tombol utama sudah punya bayangan biru; ditambah lapisan gelap supaya setara dengan yang lain. */
+:is(.primary-button, .auth-submit, .landing-primary, .landing-nav-cta, .alert-danger-button):not(:disabled) {
+  box-shadow: 0 1px 3px var(--control-shadow-1), 0 5px 13px var(--shadow-primary);
+}
+
+/* Arahan pemilik: garis pembatas di tabel data supaya batas baris dan kolom terlihat.
+   Garis baris dipertegas, garis kolom ditambahkan (kecuali kolom terakhir). */
+:root { --table-divider: light-dark(#dbe2ec, #2c3850); }
+th, td { border-bottom: 1px solid var(--table-divider); }
+th:not(:last-child), td:not(:last-child) { border-right: 1px solid var(--table-divider); }
+/* `td:first-child strong { display:block }` ikut mengenai judul detail batch (ada di dalam sel pertama), jadi judulnya patah tiga baris. */
+td .batch-detail-judul strong { display: inline; }
