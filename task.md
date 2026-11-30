@@ -184,10 +184,10 @@ Fase ini wajib selesai dulu karena menentukan struktur kode. Hasil keputusan: `d
 
 | No | Task | PIC | Status |
 |---|---|---|---|
-| 11.1 | Siapkan VPS: Ubuntu, PHP-FPM 8.3+, Nginx, MariaDB 11, Composer, dan Node. | | [ ] |
-| 11.2 | Arahkan domain `healti.daffalx.my.id` ke VPS dan pasang HTTPS dengan Let's Encrypt. Redirect HTTP ke HTTPS (NF02). | | [ ] |
-| 11.3 | Siapkan `.env` produksi (`APP_ENV=production`, `APP_DEBUG=false`), lalu jalankan `migrate --force`, `npm run build`, dan `optimize`. | | [ ] |
-| 11.4 | Tambahkan cron `* * * * * php artisan schedule:run` dan jalankan Supervisor untuk `queue:work`. | | [ ] |
+| 11.1 | Siapkan VPS: Ubuntu, PHP-FPM 8.3+, Nginx, MariaDB 11, Composer, dan Node. _(Terpasang: Ubuntu 24.04 + Docker Compose di `/opt/healti`, MariaDB 11 di container, Caddy sebagai reverse proxy.)_ | | [x] |
+| 11.2 | Arahkan domain `healti.daffalx.my.id` ke VPS dan pasang HTTPS dengan Let's Encrypt. Redirect HTTP ke HTTPS (NF02). _(Terpasang di `healti-vps.daffalx.my.id` lewat Caddy, HTTPS otomatis + redirect 308. `healti.daffalx.my.id` masih mengarah ke Vercel.)_ | | [x] |
+| 11.3 | Siapkan `.env` produksi (`APP_ENV=production`, `APP_DEBUG=false`), lalu jalankan `migrate --force`, `npm run build`, dan `optimize`. | | [x] |
+| 11.4 | Tambahkan cron `* * * * * php artisan schedule:run` dan jalankan Supervisor untuk `queue:work`. _(Diganti container `scheduler` (`schedule:work`) dan `queue` (`queue:work --tries=3`).)_ | | [x] |
 | 11.5 | Jadwalkan backup database harian, disimpan 7 hari (NF13). | | [ ] |
 | 11.6 | Uji akhir semua use case di server produksi bersama mitra apotek. | | [ ] |
 
